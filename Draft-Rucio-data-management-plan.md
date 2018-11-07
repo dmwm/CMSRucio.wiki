@@ -1,6 +1,6 @@
 A description of how we manage, in Rucio, the data stored on disk at: https://twiki.cern.ch/twiki/bin/view/CMS/DMWMPG_Namespace
 
-## Accounts
+# Accounts
 
 Each account would be given a quota at each RSE. Some accounts will be used to produce new data, others for replicas of existing data.
 
@@ -18,11 +18,11 @@ Each account would be given a quota at each RSE. Some accounts will be used to p
 
 **manager.[T2_XX_Yyyy]** associated with an account at a particular RSE (effectively local quotas)
 
-## Meta-data
+# Meta-data
 
 DIDs in Rucio have a wide array of attached metadata. We propose to use the following fields for these purposes
 
-### Scope
+## Scope
 
 In Rucio, only the pair of scope and name are required to be unique. Because of the way we want to map scope to the upper level of the CMS LFN namespace, we will need to enforce scope/LFN allowed pairings
 
@@ -52,7 +52,7 @@ In Rucio, only the pair of scope and name are required to be unique. Because of 
 **unmerged:** A special scope in which unmerged data can be stored and tracked until it is merged. These data can be deleted without storing the metadata into the archive. 
 1. /store/unmerged/
 
-### Other metadata
+## Other metadata
 
 
 **name:** This will be the dataset (Rucio container), block (Rucio dataset), or LFN name
@@ -78,4 +78,4 @@ In Rucio, only the pair of scope and name are required to be unique. Because of 
 **phys_group:** is there a use for this, maybe passed from MCM? 
    
 
-## Subscriptions
+# Subscriptions
