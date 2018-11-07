@@ -1,5 +1,23 @@
 A description of how we manage, in Rucio, the data stored on disk at: https://twiki.cern.ch/twiki/bin/view/CMS/DMWMPG_Namespace
 
+## Accounts
+
+Each account would be given a quota at each RSE. Some accounts will be used to produce new data, others for replicas of existing data.
+
+**unified** (or another name) Used for transient data placement transfers for processing. 
+
+**tier0** data produced by the Tier0
+
+**production** data and replicas produced by the production system 
+
+**crab** for replicas to be staged from tape by CRAB
+
+**user.[jdoe]** data produced by users
+
+**group.[physics]** replicas of existing datasets to be stored at particular RSEs
+
+**manager.[T2_XX_Yyyy]** associated with an account at a particular RSE (effectively local quotas)
+
 ## Meta-data
 
 DIDs in Rucio have a wide array of attached metadata. We propose to use the following fields for these purposes
@@ -34,20 +52,6 @@ In Rucio, only the pair of scope and name are required to be unique. Because of 
 **unmerged:** A special scope in which unmerged data can be stored and tracked until it is merged. These data can be deleted without storing the metadata into the archive. 
 1. /store/unmerged/
 
-### Accounts
-
-unified
-
-production
-
-crab
-
-user.[jdoe]
-
-group.[physics]
-
-manager.[T2_XX_Yyyy]
-
 ### Other metadata
 
 
@@ -55,21 +59,23 @@ manager.[T2_XX_Yyyy]
 
 **events:** We can set this. Not sure what it would be used for
 
-**project:** Unsure what we'd use this for
+**project:** Unsure what we'd use this for (workflow? 50 characters)
 
-datatype: Propose we use this for the data tier (GEN, MINIAOD, RAW)
+**datatype:** Propose we use this for the data tier (GEN, MINIAOD, RAW)
 
-run_number: Can be only one, not useful for most data
+**run_number:** Can be only one, not useful for most data
 
-stream_name: Or is this the data tier? Or the workflow name (limit of 70 characters)
+**stream_name:** Or is this the data tier? Or the workflow name (limit of 70 characters)
 
-prod_step: The name of the WMAgent step which made the data
+**prod_step:** The name of the WMAgent step which made the data
 
-version: We could use this
+**version:** We could use this
 
-campaign: The campaign we used
+**campaign:** The campaign we used
 
-task_id: integer, workload management ID?
+**task_id:** integer, workload management ID?
 
-phys_group: is there a use for this, maybe passed from MCM? 
+**phys_group:** is there a use for this, maybe passed from MCM? 
    
+
+## Subscriptions
