@@ -21,12 +21,12 @@ Each account would be given a quota at each RSE. Some accounts will be used to p
 # RSEs
 
 In Rucio the RSE is virtual concept corresponding to a portion of a storage element. We propose to use at least two and perhaps as many as four RSEs per site (or PhEDEx Node Name). Each RSE will be named for as the site. For example
-* T1_US_FNAL – the normal disk endpoint 
-* T1_US_FNAL_Tape – the normal tape endpoint
-* T1_US_FNAL_Temp – this is where user data can be written. This is a different type of RSE called a non-deterministic RSE in which both the PFN and the LFN are specified. This is needed for user data for two reasons. 
+* **T1_US_FNAL** – the normal disk endpoint 
+* **T1_US_FNAL_Tape** – the normal tape endpoint
+* **T1_US_FNAL_Temp** – this is where user data can be written. This is a different type of RSE called a non-deterministic RSE in which both the PFN and the LFN are specified. This is needed for user data for two reasons. 
   1. It allows the site to manage, as now, /store/temp/user/ areas where each user is allowed to write their own files
   1. The sub-directory where the user writes is /store/temp/user/[NAME].[HASH]/ where the hash is needed to allow a user to write with multiple DNs (HASH is the hash of the user's DN).
-* T1_US_FNAL_Test – mapped to /store/test/rucio initially. This will initially be used for Rucio testing where Rucio can write and delete data without impacting CMS operations. Such an area may prove useful for load tests, so may be kept afterwards. 
+* **T1_US_FNAL_Test** – mapped to /store/test/rucio initially. This will initially be used for Rucio testing where Rucio can write and delete data without impacting CMS operations. Such an area may prove useful for load tests, so may be kept afterwards. 
 
 # Meta-data
 
