@@ -2,19 +2,19 @@ A description of how we manage, in Rucio, the data stored on disk at: https://tw
 
 # Accounts
 
-Each account would be given a quota at each RSE. Some accounts will be used to produce new data, others for replicas of existing data.
-
-**unified** (or another name) Used for transient data placement transfers for processing. 
+Each account would be given a quota at each RSE. Some accounts will be used to produce new data, others are only for requesting replicas of existing data.
 
 **tier0** data produced by the Tier0
 
 **production** data and replicas produced by the production system 
 
+**unified** (or another name) Used for transient data placement transfers for processing. 
+
 **crab** for replicas to be staged from tape by CRAB
 
 **user.[jdoe]** data produced by users
 
-**group.[physics]** replicas of existing datasets to be stored at particular RSEs
+**group.[physics]** replicas of existing datasets to be stored at particular RSEs (does CMS need this?)
 
 **manager.[T2_XX_Yyyy]** associated with an account at a particular RSE (effectively local quotas)
 
@@ -23,12 +23,12 @@ Each account would be given a quota at each RSE. Some accounts will be used to p
 In Rucio the RSE is virtual concept corresponding to a portion of a storage element. We propose to use at least two and perhaps as many as four RSEs per site (or PhEDEx Node Name). Each RSE will be named for as the site. For example
 * **T1_US_FNAL** – the normal disk endpoint 
 * **T1_US_FNAL_Tape** – the normal tape endpoint
-* **T1_US_FNAL_Temp** – this is where user data can be written. This is a different type of RSE called a non-deterministic RSE in which both the PFN and the LFN are specified. This is needed for user data for two reasons. 
+* **T1_US_FNAL_Temp** – this is where user data can be written. This is a different type of RSE called a non-deterministic RSE in which both the PFN and the LFN are specified. This is needed for user data for two reasons: 
   1. It allows the site to manage, as now, /store/temp/user/ areas where each user is allowed to write their own files
   1. The sub-directory where the user writes is /store/temp/user/[NAME].[HASH]/ where the hash is needed to allow a user to write with multiple DNs (HASH is the hash of the user's DN).
 * **T1_US_FNAL_Test** – mapped to /store/test/rucio initially. This will initially be used for Rucio testing where Rucio can write and delete data without impacting CMS operations. Such an area may prove useful for load tests, so may be kept afterwards. 
 
-# Meta-data
+# Metadata
 
 DIDs in Rucio have a wide array of attached metadata. We propose to use the following fields for these purposes
 
@@ -49,7 +49,7 @@ In Rucio, only the pair of scope and name are required to be unique. Because of 
 1. /store/backfill/
 1. /store/generator/
 
-**test:** Data use for tests, including load tests
+**test:** Data used for tests, including load tests
 1. /store/test/ (Note this same PFN space may be accessible with test RSEs)
 
 **user.[jdoe]:** A scope for each user. This will automatically be filled from CRIC. Prefixing with "user." is necessary to keep users from overlapping with other groups, central accounts, etc.
