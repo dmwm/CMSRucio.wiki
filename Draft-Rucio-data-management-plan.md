@@ -1,4 +1,6 @@
-A description of how we manage, in Rucio, the data stored on disk at: https://twiki.cern.ch/twiki/bin/view/CMS/DMWMPG_Namespace
+A description of how we manage, in Rucio, the data stored on disk at: https://twiki.cern.ch/twiki/bin/view/CMS/DMWMPG_Namespace and https://twiki.cern.ch/twiki/bin/view/CMS/DMWMPG_PrimaryDatasets
+
+It is worth noting that ATLAS also uses Rucio to manage log files from production jobs, something we could consider as well. We would have to see how the ability to handle archives (tgz files) plays into this.
 
 # Accounts
 
@@ -64,24 +66,25 @@ In Rucio, only the pair of scope and name are required to be unique. Because of 
 
 ## Other metadata
 
+All of these values should be set per file as well as per dataset. Setting per file helps with accounting at sites.
 
 **name:** This will be the dataset (Rucio container), block (Rucio dataset), or LFN name
 
 **events:** We can set this. Not sure what it would be used for
 
-**project:** Unsure what we'd use this for (workflow? 50 characters)
+**project:** Use this for the Era (undefined length in CMS, 199 limit for all of processed dataset). For ATLAS this is a duplicate of the scope
 
-**datatype:** Propose we use this for the data tier (GEN, MINIAOD, RAW)
+**datatype:** Use this for the data tier (GEN, MINIAOD, RAW)
 
 **run_number:** Can be only one, not useful for most data
 
-**stream_name:** Or is this the data tier? Or the workflow name (limit of 70 characters)
+**stream_name:** This is the primary dataset (current limit of 70 characters, CMS limit is 99)
 
-**prod_step:** The name of the WMAgent step which made the data
+**prod_step:** The name of the WMAgent step which made the data (GEN, GEN-SIM, RECO). May or may not be different from data tiers
 
-**version:** We could use this
+**version:** We could use this or not.
 
-**campaign:** The campaign we used
+**campaign:** The campaign we used to produce the data. 
 
 **task_id:** integer, workload management ID?
 
@@ -89,3 +92,5 @@ In Rucio, only the pair of scope and name are required to be unique. Because of 
    
 
 # Subscriptions
+
+Much of what we do today with dynamo can be accomplished with subscriptions. Static rules about how to place final data products like MINI/NANO AOD can be encoded in two subscriptions like "Two copies of all MiniAOD" "One copy of all MINIAOD in the USA". These subscriptions have names and all rules created by those names can be cleaned up by removing those rules by the name of the subscription.
