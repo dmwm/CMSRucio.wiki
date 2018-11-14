@@ -86,7 +86,7 @@ All of these values should be set per file as well as per dataset. Setting per f
 
 **campaign:** The campaign we used to produce the data. 
 
-**task_id:** integer, workload management ID?
+**task_id:** This field is integer, so we can't use it for the request name or PREP ID. We should be able to attach the request name and the PREP_ID(s) of each request to the datasets.
 
 **phys_group:** is there a use for this, maybe passed from MCM? 
    
