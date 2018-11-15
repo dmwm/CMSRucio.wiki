@@ -2,6 +2,10 @@ A description of how we manage, in Rucio, the data stored on disk at: https://tw
 
 It is worth noting that ATLAS also uses Rucio to manage log files from production jobs, something we could consider as well. We would have to see how the ability to handle archives (tgz files) plays into this.
 
+# Quick overview of Rucio terminology
+
+Rucio uses one "thing" to describe all levels of data, the DID (data identifier). Rucio has three levels of DID: file, dataset, and container. For CMS, these will correspond to file, block, and dataset respectively. A full DID also is a "scope" and a "name". The name portion will correspond to LFN, block name, and dataset name from CMS while scope will be an add-on for us.
+
 # Accounts
 
 Each account would be given a quota at each RSE. Some accounts will be used to produce new data, others are only for requesting replicas of existing data.
@@ -22,7 +26,7 @@ Each account would be given a quota at each RSE. Some accounts will be used to p
 
 # RSEs
 
-In Rucio the RSE is virtual concept corresponding to a portion of a storage element. We propose to use at least two and perhaps as many as four RSEs per site (or PhEDEx Node Name). Each RSE will be named for as the site. For example
+In Rucio the RSE is virtual concept corresponding to a portion of a storage element. We propose to use at least two and perhaps as many as four RSEs per site (or PhEDEx Node Name). Each RSE will be named for the site/PNN as we have now plus the extensions listed below. We require all the below RSEs to be created per site (except _Tape only for Tier1 sites)
 * **T1_US_FNAL** – the normal disk endpoint 
 * **T1_US_FNAL_Tape** – the normal tape endpoint
 * **T1_US_FNAL_Temp** – this is where user data can be written. This is a different type of RSE called a non-deterministic RSE in which both the PFN and the LFN are specified. This is needed for user data for two reasons: 
@@ -64,9 +68,17 @@ In Rucio, only the pair of scope and name are required to be unique. Because of 
 **unmerged:** A special scope in which unmerged data can be stored and tracked until it is merged. These data can be deleted without storing the metadata into the archive. 
 1. /store/unmerged/
 
+## Critical metadata
+
+There is a subset of metadata used by Rucio in its own operation that must be provided. This includes
+* bytes (of file)
+* md5 (checksum)
+* adler32 (checksum)
+as well as a number of fields internal to Rucio (which do not need to be supplied).
+
 ## Other metadata
 
-All of these values should be set per file as well as per dataset. Setting per file helps with accounting at sites.
+Additionally there is optional metadata which may be useful for describing the data and for forming subscriptions (see below). All of these values should be set per file as well as per dataset. Setting per file helps with accounting at sites.
 
 **name:** This will be the dataset (Rucio container), block (Rucio dataset), or LFN name
 
@@ -76,21 +88,20 @@ All of these values should be set per file as well as per dataset. Setting per f
 
 **datatype:** Use this for the data tier (GEN, MINIAOD, RAW)
 
-**run_number:** Can be only one, not useful for most data
+**run_number:** Only one run # can be attached per DID. This is probably not useful to us and should be ignored.
 
 **stream_name:** This is the primary dataset (current limit of 70 characters, CMS limit is 99)
 
-**prod_step:** The name of the WMAgent step which made the data (GEN, GEN-SIM, RECO). May or may not be different from data tiers
+**prod_step:** The name of the WMAgent/cmsRun step which made the data (GEN, GEN-SIM, RECO). 
 
-**version:** We could use this or not.
+**version:** We could use this or not to version datasets (version is already in the name)
 
 **campaign:** The campaign we used to produce the data. 
 
 **task_id:** This field is integer, so we can't use it for the request name or PREP ID. We should be able to attach the request name, original request name, and the PREP_ID(s) of each request to the datasets.
 
-**phys_group:** is there a use for this, maybe passed from MCM? 
+**phys_group:** If this could be passed from McM as a new request parameter, it's possible it could be useful.
    
-
 # Subscriptions
 
 Much of what we do today with dynamo can be accomplished with subscriptions. Static rules about how to place final data products like MINI/NANO AOD can be encoded in two subscriptions like "Two copies of all MiniAOD" "One copy of all MINIAOD in the USA". These subscriptions have names and all rules created by those names can be cleaned up by removing those rules by the name of the subscription.
