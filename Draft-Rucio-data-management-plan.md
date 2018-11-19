@@ -92,7 +92,7 @@ Additionally there is optional metadata which may be useful for describing the d
 
 **stream_name:** This is the primary dataset (current limit of 70 characters, CMS limit is 99)
 
-**prod_step:** The name of the WMAgent/cmsRun step which made the data (GEN, GEN-SIM, RECO). 
+**prod_step:** The name of the WMAgent/cmsRun step which made the data. This can be the "TaskType" from WMAgent or the process name from the CMSSW config
 
 **version:** We could use this or not to version datasets (version is already in the name)
 
