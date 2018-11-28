@@ -8,17 +8,17 @@ Rucio uses one "thing" to describe all levels of data, the DID (data identifier)
 
 # Accounts
 
-Each account would be given a quota at each RSE. Some accounts will be used to produce new data, others are only for requesting replicas of existing data.
+Accounts must be given a quota at each RSE where they need to write. Some accounts will be used to produce new data, others are only for requesting replicas of existing data.
 
-**tier0** data produced by the Tier0
+**tier0** data produced by the Tier0 and subscribed to CERN and Tier 1 MSS. Quotas only needed at Tier0 and Tier1 sites.
 
-**production** data and replicas produced by the production system 
+**production** data and replicas produced by the production system. Quotas needed at each site used for long term disk storage. 
 
-**unified** (or another name) Used for transient data placement transfers for processing. 
+**unified** (or another name) Used for transient data placement transfers for processing. Quotas needed at each site used for production.
 
-**crab** for replicas to be staged from tape by CRAB
+**crab** for replicas to be staged from tape by CRAB. We may wish to limit these quotas to a few known good analysis sites.
 
-**user.[jdoe]** data produced by users
+**user.[jdoe]** data produced by users. Each user would have quota on one RSE.
 
 **group.[physics]** replicas of existing datasets to be stored at particular RSEs (does CMS need this?)
 
