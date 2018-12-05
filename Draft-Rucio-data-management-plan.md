@@ -8,7 +8,9 @@ Rucio uses one "thing" to describe all levels of data, the DID (data identifier)
 
 # Accounts
 
-Accounts must be given a quota at each RSE where they need to write. Some accounts will be used to produce new data, others are only for requesting replicas of existing data.
+Accounts must be given a quota at each RSE where they need to write. Some accounts will be used to produce new data, others are only for requesting replicas of existing data. Separating uses out into different accounts will improve accounting, quota enforcement, and understanding what rules are in place for what reasons.
+
+**root** This account will be able to perform any action in rucio. No part of the production system will be given root access. Rather this will be used for defining the topology (making RSEs, etc) as well as forcing the removal of rules made with other accounts.
 
 **tier0** data produced by the Tier0 and subscribed to CERN and Tier 1 MSS. Quotas only needed at Tier0 and Tier1 sites.
 
@@ -27,12 +29,13 @@ Accounts must be given a quota at each RSE where they need to write. Some accoun
 # RSEs
 
 In Rucio the RSE is virtual concept corresponding to a portion of a storage element. We propose to use at least two and perhaps as many as four RSEs per site (or PhEDEx Node Name). Each RSE will be named for the site/PNN as we have now plus the extensions listed below. We require all the below RSEs to be created per site (except _Tape only for Tier1 sites)
-* **T1_US_FNAL** – the normal disk endpoint 
-* **T1_US_FNAL_Tape** – the normal tape endpoint
-* **T1_US_FNAL_Temp** – this is where user data can be written. This is a different type of RSE called a non-deterministic RSE in which both the PFN and the LFN are specified. This is needed for user data for two reasons: 
+* **T1_US_FNAL_Disk** – the normal disk endpoint for a Tier1
+* **T1_US_FNAL_Tape** – the normal tape endpoint for a Tier1
+* **T2_CH_CERN** - the disk endpoint of a Tier2/3
+* **T2_CH_CERN_Temp** – this is where user data can be written. This is a different type of RSE called a non-deterministic RSE in which both the PFN and the LFN are specified. This is needed for user data for two reasons: 
   1. It allows the site to manage, as now, /store/temp/user/ areas where each user is allowed to write their own files
   1. The sub-directory where the user writes is /store/temp/user/[NAME].[HASH]/ where the hash is needed to allow a user to write with multiple DNs (HASH is the hash of the user's DN).
-* **T1_US_FNAL_Test** – mapped to /store/test/rucio initially. This will initially be used for Rucio testing where Rucio can write and delete data without impacting CMS operations. Such an area may prove useful for load tests, so may be kept afterwards. 
+* **T2_CH_CERN_Test** – mapped to /store/test/rucio initially. This will initially be used for Rucio testing where Rucio can write and delete data without impacting CMS operations. Such an area may prove useful for load tests, so may be kept afterwards. 
 
 # Metadata
 
@@ -56,7 +59,7 @@ In Rucio, only the pair of scope and name are required to be unique. Because of 
 1. /store/generator/
 
 **test:** Data used for tests, including load tests
-1. /store/test/ (Note this same PFN space may be accessible with test RSEs)
+1. /store/test/ (Note this same PFN space may be accessible with test RSEs if the site does not enforce a separate PFN namespace. This is the same situation with PhEDEx.)
 
 **user.[jdoe]:** A scope for each user. This will automatically be filled from CRIC. Prefixing with "user." is necessary to keep users from overlapping with other groups, central accounts, etc.
 1. /store/user/[jdoe]/
@@ -102,6 +105,12 @@ Additionally there is optional metadata which may be useful for describing the d
 
 **phys_group:** If this could be passed from McM as a new request parameter, it's possible it could be useful.
    
-# Subscriptions
+# Rules and Subscriptions
 
-Much of what we do today with dynamo can be accomplished with subscriptions. Static rules about how to place final data products like MINI/NANO AOD can be encoded in two subscriptions like "Two copies of all MiniAOD" "One copy of all MINIAOD in the USA". These subscriptions have names and all rules created by those names can be cleaned up by removing those rules by the name of the subscription.
+Much of what we do today with Dynamo can be accomplished with Rucio rules and subscriptions. In Rucio a rule is kind of like a PhEDEx subscription in that it specifies what to do with one DID, however they can be more general and have built-in expirations. So it's possible already to say "Keep two copies of this dataset on disk in Europe until one year from now." 
+
+Subscriptions are best viewed as "rule generators" which will match on dataset metadata (name or any other field described in the metadata section above) to generate a rule. These subscriptions have names and all rules created by those names can be cleaned up by removing rules by the name of the creating subscription. A subscription is how we will generate files like "One copy of all MINIAOD from campaign Spring19 in the USA". 
+
+We will need to translate what Dynamo is doing into a set of subscriptions and rules which are more or less static.
+
+The popularity portion of what Dynamo is doing will be done with additional, short-lived, rules created by the dynamic data management daemons of Rucio.
