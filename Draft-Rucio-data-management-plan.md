@@ -1,10 +1,22 @@
 A description of how we manage, in Rucio, the data stored on disk at: https://twiki.cern.ch/twiki/bin/view/CMS/DMWMPG_Namespace and https://twiki.cern.ch/twiki/bin/view/CMS/DMWMPG_PrimaryDatasets
 
-It is worth noting that ATLAS also uses Rucio to manage log files from production jobs, something we could consider as well. We would have to see how the ability to handle archives (tgz files) plays into this.
+It is worth noting that ATLAS also uses Rucio to manage log files from production jobs, something we could consider as well. We would have to see how the ability to handle archives (zip files only) plays into this.
 
 # Quick overview of Rucio terminology
 
-Rucio uses one "thing" to describe all levels of data, the DID (data identifier). Rucio has three levels of DID: file, dataset, and container. For CMS, these will correspond to file, block, and dataset respectively. A full DID also is a "scope" and a "name". The name portion will correspond to LFN, block name, and dataset name from CMS while scope will be an add-on for us.
+Rucio has a concept of a DID (data identifier) to describe all levels of data. 
+There are three types of DID: file, dataset, and container. For CMS, these will correspond to file, block, and dataset respectively. 
+Each DID consists of a "scope" and a "name". Only the combination of scope and name is guaranteed to be unique. 
+Most Rucio APIs and commands interact with DIDs regardless of type.
+
+For CMS the name portion will correspond to LFN, block name, and dataset name from CMS while scopes will be new functionality for us.
+Because of the way CMS namespace is implemented, there will be some interactions between the scope and the namespace (see the Scope section).
+
+For example, all of the following are valid DIDs:
+* cms:/BTagMu/Run2018A-17Sep2018-v1/AOD                                                                                                                                                              | CONTAINER    |
+* cms:/BTagMu/Run2018A-17Sep2018-v1/AOD#297bc346-d69c-4149-baf3-aaea1fe6111e 
+* cms:/store/data/Run2018A/BTagMu/AOD/17Sep2018-v1/60001/FF5E6F53-6F2D-2D47-B266-5B896392E75F.root
+* user.dciangot:/store/test/rucio/temp/dciangot/testASO29.txt
 
 # Accounts
 
@@ -16,9 +28,9 @@ Accounts must be given a quota at each RSE where they need to write. Some accoun
 
 **production** data and replicas produced by the production system. Quotas needed at each site used for long term disk storage. 
 
-**unified** (or another name) Used for transient data placement transfers for processing. Quotas needed at each site used for production.
+**staging** (or another name) Used for transient data placement transfers by unified for processing. Quotas needed at each site used for production.
 
-**crab** for replicas to be staged from tape by CRAB. We may wish to limit these quotas to a few known good analysis sites.
+**tape_recall** for replicas to be staged from tape by CRAB. We may wish to limit these quotas to a few known good analysis sites.
 
 **user.[jdoe]** data produced by users. Each user would have quota on one RSE.
 
@@ -114,3 +126,10 @@ Subscriptions are best viewed as "rule generators" which will match on dataset m
 We will need to translate what Dynamo is doing into a set of subscriptions and rules which are more or less static.
 
 The popularity portion of what Dynamo is doing will be done with additional, short-lived, rules created by the dynamic data management daemons of Rucio.
+
+## Rule activities
+
+Each rule must specify an activity when it is created.  
+This activity is used internally in Rucio and is passed to FTS. 
+We will have to define these as well (not done yet)
+
