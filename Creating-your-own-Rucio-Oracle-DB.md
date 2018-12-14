@@ -1,6 +1,5 @@
-#  Creating your own Rucio Oracle DB
 
-if you want to experiment with your own instance of Rucio Oracle 
+If you want to experiment with your own instance of Rucio Oracle 
 database,  you can use general purpose database service provided by CERN 
 IT-DB:
 
