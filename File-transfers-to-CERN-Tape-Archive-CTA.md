@@ -3,7 +3,7 @@ Testing file transfers to the CMS CTA instance, in preparation for integration w
 ****Katy Ellis, 18/12/18****
 ****Transfers to and from T1_UK_RAL_Disk****
 
-**Transfer file- **
+**Transfer file-**
 
 `fts-transfer-submit -s <fts server> <source file> <dest file>`
 
