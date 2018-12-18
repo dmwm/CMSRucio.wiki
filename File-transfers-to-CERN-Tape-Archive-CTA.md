@@ -4,7 +4,7 @@ Testing file transfers to the CMS CTA instance, in preparation for integration w
 **Transfers to and from T1_UK_RAL_Disk**
 
 Transfer file-
-fts-transfer-submit -s <fts server> <source file> <dest file>
+fts-transfer-submit -s &lt;fts server&gt; <source file> <dest file>
 
 If this is submitted successfully, you get a transfer ID. Use this with –
 fts-transfer-status -l -s <fts server> <ID>
