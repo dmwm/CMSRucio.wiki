@@ -4,10 +4,10 @@ Testing file transfers to the CMS CTA instance, in preparation for integration w
 **Transfers to and from T1_UK_RAL_Disk**
 
 Transfer file-
-fts-transfer-submit -s &lt;fts server&gt; <source file> <dest file>
+fts-transfer-submit -s &lt;fts server&gt; &lt;source file&gt; &lt;dest file&gt;
 
 If this is submitted successfully, you get a transfer ID. Use this with –
-fts-transfer-status -l -s <fts server> <ID>
+fts-transfer-status -l -s &lt;fts server&gt; &lt;ID&gt;
 
 After much trial and error, with help from Chris Brew and Julien Leduc, I found a command that worked to send a file transfer from RAL ECHO to CERN CTA, from a RAL machine:
 
