@@ -36,7 +36,7 @@ Successful transfer to CTA disk:
   `Source:`<br/> `gsiftp://gridftp.echo.stfc.ac.uk/cms:/store/mc/RunIIFall18GS/LambdabToP4250Phi_P4250ToJpsiLambda_BMuonFilter_DGamma0_TuneCP5_13TeV-pythia8-evtgen/GEN-SIM/102X_upgrade2018_realistic_v11-v2/10000/287928CF-4371-9A40-B29F-518F1EF75D2B.root`<br/>
   `Destination: root://eosctacmspps.cern.ch/eos/ctacmspps/archivetest/fromECHO_RAL.root`<br/>
   `State:       FINISHED`<br/>
-  `Reason:   `<br/>   
+  `Reason:`<br/>   
   `Duration:    79`<br/>
   `Staging:     0`<br/>
   `Retries:     0`<br/>
@@ -44,10 +44,12 @@ Successful transfer to CTA disk:
 Now check if file is at CERN (via LXPLUS machine at the moment):
 
 `XrdSecPROTOCOL=gsi X509_USER_PROXY=/tmp/x509up_u31379 eos root://eosctacmspps ls -y /eos/ctacmspps/archivetest/fromECHO_RAL.root`  
+Output:  
 `d1::t0   -rwxr-xr-x   1 cmsrobot def-cg     1939184434 Dec 18 17:04 fromECHO_RAL.root`
 
 The d1 shows it is on disk, with t0 meaning it is not written to tape yet.
 
 A short time later it is on tape, t1:  
 `[kellis@lxplus027]~/CTAtest% XrdSecPROTOCOL=gsi X509_USER_PROXY=/tmp/x509up_u31379 eos root://eosctacmspps ls -y /eos/ctacmspps/archivetest/fromECHO_RAL.root`  
+Output:  
 `d0::t1   -rwxr-xr-x   1 cmsrobot def-cg     1939184434 Dec 18 17:04 fromECHO_RAL.root`
