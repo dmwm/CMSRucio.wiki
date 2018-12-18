@@ -17,7 +17,7 @@ With help from Chris Brew and Julien Leduc, I found a command that worked from a
 
 Output: `5feb7500-02de-11e9-88c2-02163e0170e3`  
 
-**Check status of transfer:  **
+Check status of transfer:  
 
 `-bash-4.1$ fts-transfer-status -l -s https://fts3-devel.cern.ch:8446 5feb7500-02de-11e9-88c2-02163e0170e3`<br/>
 
