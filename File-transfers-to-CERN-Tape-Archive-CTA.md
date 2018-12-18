@@ -18,6 +18,7 @@ With help from Chris Brew and Julien Leduc, I found a command that worked from a
 Output: `5feb7500-02de-11e9-88c2-02163e0170e3`
 
 `-bash-4.1$ fts-transfer-status -l -s https://fts3-devel.cern.ch:8446 5feb7500-02de-11e9-88c2-02163e0170e3`<br/>
+
 Output:<br/>
 `ACTIVE`<br/>
  `Source:`     <br/> `gsiftp://gridftp.echo.stfc.ac.uk/cms:/store/mc/RunIIFall18GS/LambdabToP4250Phi_P4250ToJpsiLambda_BMuonFilter_DGamma0_TuneCP5_13TeV-pythia8-evtgen/GEN-SIM/102X_upgrade2018_realistic_v11-v2/10000/287928CF-4371-9A40-B29F-518F1EF75D2B.root`<br/>
@@ -31,14 +32,14 @@ Output:<br/>
 Successful transfer to CTA disk:
 
 `-bash-4.1$ fts-transfer-status -l -s https://fts3-devel.cern.ch:8446 5feb7500-02de-11e9-88c2-02163e0170e3`
-`FINISHED
-  Source:      gsiftp://gridftp.echo.stfc.ac.uk/cms:/store/mc/RunIIFall18GS/LambdabToP4250Phi_P4250ToJpsiLambda_BMuonFilter_DGamma0_TuneCP5_13TeV-pythia8-evtgen/GEN-SIM/102X_upgrade2018_realistic_v11-v2/10000/287928CF-4371-9A40-B29F-518F1EF75D2B.root
-  Destination: root://eosctacmspps.cern.ch/eos/ctacmspps/archivetest/fromECHO_RAL.root
-  State:       FINISHED
-  Reason:      
-  Duration:    79
-  Staging:     0
-  Retries:     0`
+`FINISHED`<br/>
+  `Source:`<br/> `gsiftp://gridftp.echo.stfc.ac.uk/cms:/store/mc/RunIIFall18GS/LambdabToP4250Phi_P4250ToJpsiLambda_BMuonFilter_DGamma0_TuneCP5_13TeV-pythia8-evtgen/GEN-SIM/102X_upgrade2018_realistic_v11-v2/10000/287928CF-4371-9A40-B29F-518F1EF75D2B.root`<br/>
+  `Destination: root://eosctacmspps.cern.ch/eos/ctacmspps/archivetest/fromECHO_RAL.root`<br/>
+  `State:       FINISHED`<br/>
+  `Reason:   `<br/>   
+  `Duration:    79`<br/>
+  `Staging:     0`<br/>
+  `Retries:     0`<br/>
 
 Now check if file is at CERN (via LXPLUS machine at the moment):
 
