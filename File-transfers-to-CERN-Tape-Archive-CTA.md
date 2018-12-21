@@ -1,6 +1,7 @@
 Testing file transfers to the CMS CTA instance, in preparation for integration with Rucio.
 
 **NOTE: To get anything to work, I had to set up my grid proxy with "grid-proxy-init". No version of "voms-proxy-init -voms cms" with or without -rfc option gave me successful transfers.**
+* If a file has transferred to disk, I have never seen it not subsequently transfer to tape. The only exception is when I transfer a second copy with the same name - then the end result is 1 copy on disk, 1 copy on tape.
 
 ****Katy Ellis, 18-21/12/18****
 ****Transfers to and from T1_UK_RAL_Disk****
@@ -99,5 +100,22 @@ Initial output is STAGING, then changes to STARTED and FINISHED:
   `State:       STAGING`  
   `Reason:      null`  
   `Duration:    0`  
+  `Staging:     0`  
+  `Retries:     0`
+
+****Transferring a file from EOS****
+
+`-bash-4.1$ fts-transfer-submit -s https://fts3-devel.cern.ch:8446 root://eoscms.cern.ch//eos/cms/store/PhEDEx_LoadTest07/source/T2CHCERN_D8 root://eosctacmspps//eos/ctacmspps/archivetest/LoadTest_fromEOS`  
+Output:  
+d022e2d6-0540-11e9-8ab7-02163e00a077
+
+`-bash-4.1$ fts-transfer-status -l -s https://fts3-devel.cern.ch:8446 d022e2d6-0540-11e9-8ab7-02163e00a077`  
+
+`FINISHED  `
+  `Source:      root://eoscms.cern.ch//eos/cms/store/PhEDEx_LoadTest07/source/T2CHCERN_D8`  
+  `Destination: root://eosctacmspps//eos/ctacmspps/archivetest/LoadTest_fromEOS`  
+  `State:       FINISHED`  
+  `Reason:      `  
+  `Duration:    33`  
   `Staging:     0`  
   `Retries:     0`
