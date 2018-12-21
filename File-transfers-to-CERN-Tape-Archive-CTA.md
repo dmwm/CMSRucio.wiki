@@ -1,6 +1,6 @@
 Testing file transfers to the CMS CTA instance, in preparation for integration with Rucio.
 
-NOTE: To get anything to work, I had to set up my grid proxy with "grid-proxy-init". No version of "coms-proxy-init -voms cms" with or without -rfc option gave me successful transfers.
+**NOTE: To get anything to work, I had to set up my grid proxy with "grid-proxy-init". No version of "voms-proxy-init -voms cms" with or without -rfc option gave me successful transfers.**
 
 ****Katy Ellis, 18-21/12/18****
 ****Transfers to and from T1_UK_RAL_Disk****
