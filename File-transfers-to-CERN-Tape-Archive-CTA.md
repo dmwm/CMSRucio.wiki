@@ -119,3 +119,28 @@ d022e2d6-0540-11e9-8ab7-02163e00a077
   `Duration:    33`  
   `Staging:     0`  
   `Retries:     0`
+
+****Transferring a file to EOS****
+
+I got some personal space on EOS for testing, from CERN Service Desk, at /eos/cms/store/user/kellis/. 
+
+I am currently unable to transfer to this space:
+
+`-bash-4.1$ fts-transfer-submit --bring-online 3600 -s https://fts3-devel.cern.ch:8446 root://eosctacmspps//eos/ctacmspps/archivetest/LoadTest_fromEOS root://eoscms//eos/cms/store/user/kellis/LoadTest_fromCTA`  
+
+Output:  
+`b7db60b4-054e-11e9-8b0a-02163e0185d5`  
+
+`-bash-4.1$ fts-transfer-status -l -s https://fts3-devel.cern.ch:8446 b7db60b4-054e-11e9-8b0a-02163e0185d5`  
+Output:  
+`FAILED`  
+  `Source:      root://eosctacmspps//eos/ctacmspps/archivetest/LoadTest_fromEOS`  
+  `Destination: root://eoscms//eos/cms/store/user/kellis/LoadTest_fromCTA`  
+  `State:       FAILED`  
+  `Reason:      TRANSFER [42] Error on XrdCl::CopyProcess::Run(): [ERROR] Server responded with an error: [3012] sync - TPC open failed`  
+  `Duration:    1`  
+  `Staging:     7`  
+  `Retries:     0`
+
+
+
