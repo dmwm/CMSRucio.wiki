@@ -56,3 +56,26 @@ A short time later it is on tape, t1:
 `[kellis@lxplus027]~/CTAtest% XrdSecPROTOCOL=gsi X509_USER_PROXY=/tmp/x509up_u31379 eos root://eosctacmspps ls -y /eos/ctacmspps/archivetest/fromECHO_RAL.root`  
 Output:  
 `d0::t1   -rwxr-xr-x   1 cmsrobot def-cg     1939184434 Dec 18 17:04 fromECHO_RAL.root`
+
+**The reverse transfer back to RAL disk from CTA tape:**
+
+`-bash-4.1$ fts-transfer-submit --bring-online 3600 -s https://fts3-devel.cern.ch:8446   root://eosctacmspps.cern.ch/eos/ctacmspps/archivetest/fromECHO_RAL.root   gsiftp://gridftp.echo.stfc.ac.uk/cms:/store/temp/Katy/fromEcho_RAL_return.root  
+52c6f4b2-0518-11e9-9707-fa163edecedf`  
+
+A little time later...
+
+`-bash-4.1$ fts-transfer-status -l -s https://fts3-devel.cern.ch:8446 52c6f4b2-0518-11e9-9707-fa163edecedf  
+FINISHED  
+
+  Source:      root://eosctacmspps.cern.ch/eos/ctacmspps/archivetest/fromECHO_RAL.root  
+  Destination: gsiftp://gridftp.echo.stfc.ac.uk/cms:/store/temp/Katy/fromEcho_RAL_return.root  
+  State:       FINISHED  
+  Reason:        
+  Duration:    122  
+  Staging:     8  
+  Retries:     0`  
+
+Check that it is on disk at RAL:
+
+`-bash-4.1$ gfal-ls gsiftp://gridftp.echo.stfc.ac.uk/cms:/store/temp/Katy/fromEcho_RAL_return.root  
+gsiftp://gridftp.echo.stfc.ac.uk/cms:/store/temp/Katy/fromEcho_RAL_return.root`
