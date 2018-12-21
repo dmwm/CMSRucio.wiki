@@ -85,7 +85,7 @@ Output:
 ****Katy Ellis, 21/12/18****
 ****Copying a file within CTA****
 
-**Submit with the 'bring-online' option:**
+**Submit with the 'bring-online' option:**  
 `[kellis@lxplus063]~/CTAtest% fts-transfer-submit --bring-online 3600 -s https://fts3-devel.cern.ch:8446 root://eosctacmspps//eos/ctacmspps/archivetest/testfts_kellis_Tues1 root://eosctacmspps//eos/ctacmspps/archivetest/testfts_kellis_Fri`
 
 Initial output is STAGING, then changes to STARTED and FINISHED:  
