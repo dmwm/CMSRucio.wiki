@@ -92,8 +92,8 @@ Output:
 `[kellis@lxplus063]~/CTAtest% fts-transfer-submit --bring-online 3600 -s https://fts3-devel.cern.ch:8446 root://eosctacmspps//eos/ctacmspps/archivetest/testfts_kellis_Tues1 root://eosctacmspps//eos/ctacmspps/archivetest/testfts_kellis_Fri`
 
 Initial output is STAGING, then changes to STARTED and FINISHED:  
-`[kellis@lxplus063]~/CTAtest% fts-transfer-status -l -s https://fts3-devel.cern.ch:8446 4c8eb0f6-051f-11e9-8ab7-02163e00a077`
-
+`[kellis@lxplus063]~/CTAtest% fts-transfer-status -l -s https://fts3-devel.cern.ch:8446 4c8eb0f6-051f-11e9-8ab7-02163e00a077`  
+Output:  
 `STAGING`  
   `Source:      root://eosctacmspps//eos/ctacmspps/archivetest/testfts_kellis_Tues1`  
   `Destination: root://eosctacmspps//eos/ctacmspps/archivetest/testfts_kellis_Fri`  
