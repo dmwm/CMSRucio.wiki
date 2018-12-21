@@ -60,14 +60,14 @@ Output:
 **The reverse transfer back to RAL disk from CTA tape:**
 
 `-bash-4.1$ fts-transfer-submit --bring-online 3600 -s https://fts3-devel.cern.ch:8446   root://eosctacmspps.cern.ch/eos/ctacmspps/archivetest/fromECHO_RAL.root   gsiftp://gridftp.echo.stfc.ac.uk/cms:/store/temp/Katy/fromEcho_RAL_return.root`  
-Output:
+Output:  
 `52c6f4b2-0518-11e9-9707-fa163edecedf`  
 
 A little time later...
 
 `-bash-4.1$ fts-transfer-status -l -s https://fts3-devel.cern.ch:8446 52c6f4b2-0518-11e9-9707-fa163edecedf`  
 Output:  
-FINISHED  
+`FINISHED  
   Source:      root://eosctacmspps.cern.ch/eos/ctacmspps/archivetest/fromECHO_RAL.root  
   Destination: gsiftp://gridftp.echo.stfc.ac.uk/cms:/store/temp/Katy/fromEcho_RAL_return.root  
   State:       FINISHED  
