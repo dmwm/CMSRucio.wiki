@@ -81,3 +81,21 @@ Check that it is on disk at RAL:
 `-bash-4.1$ gfal-ls gsiftp://gridftp.echo.stfc.ac.uk/cms:/store/temp/Katy/fromEcho_RAL_return.root`  
 Output:
 `gsiftp://gridftp.echo.stfc.ac.uk/cms:/store/temp/Katy/fromEcho_RAL_return.root`
+
+****Katy Ellis, 21/12/18****
+****Copying a file within CTA****
+
+**Submit with the 'bring-online' option:**
+`[kellis@lxplus063]~/CTAtest% fts-transfer-submit --bring-online 3600 -s https://fts3-devel.cern.ch:8446 root://eosctacmspps//eos/ctacmspps/archivetest/testfts_kellis_Tues1 root://eosctacmspps//eos/ctacmspps/archivetest/testfts_kellis_Fri`
+
+Initial output is STAGING, then changes to STARTED and FINISHED:  
+`[kellis@lxplus063]~/CTAtest% fts-transfer-status -l -s https://fts3-devel.cern.ch:8446 4c8eb0f6-051f-11e9-8ab7-02163e00a077`
+
+`STAGING`  
+  `Source:      root://eosctacmspps//eos/ctacmspps/archivetest/testfts_kellis_Tues1`  
+  `Destination: root://eosctacmspps//eos/ctacmspps/archivetest/testfts_kellis_Fri`  
+  `State:       STAGING`  
+  `Reason:      null`  
+  `Duration:    0`  
+  `Staging:     0`  
+  `Retries:     0`
