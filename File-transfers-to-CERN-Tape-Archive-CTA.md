@@ -146,5 +146,18 @@ Output:
   `Staging:     7`  
   `Retries:     0`
 
+Tried this again on 3rd January 2019.
 
+fts-transfer-submit --bring-online 3600 -s https://fts3-devel.cern.ch:8446 root://eosctacmspps//eos/ctacmspps/archivetest/LoadTest_fromEOS root://eoscms//eos/cms/store/user/kellis/LoadTest_fromCTA
+d7e5b130-0f84-11e9-82fa-fa163e044255
 
+fts-transfer-status -l -s https://fts3-devel.cern.ch:8446 d7e5b130-0f84-11e9-82fa-fa163e044255
+FAILED
+
+  Source:      root://eosctacmspps//eos/ctacmspps/archivetest/LoadTest_fromEOS
+  Destination: root://eoscms//eos/cms/store/user/kellis/LoadTest_fromCTA
+  State:       FAILED
+  Reason:      STAGING [42] [FATAL] Auth failed
+  Duration:    9
+  Staging:     9
+  Retries:     0
