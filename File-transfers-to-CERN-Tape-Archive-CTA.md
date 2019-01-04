@@ -161,3 +161,19 @@ FAILED
   Duration:    9
   Staging:     9
   Retries:     0
+
+Also tried again to copy the file back to RAL, which previously worked. Tried with grid- and voms- commands for setting up proxy but both attempts failed:
+
+fts-transfer-submit --bring-online 3600 -s https://fts3-devel.cern.ch:8446 root://eosctacmspps.cern.ch/eos/ctacmspps/archivetest/fromECHO_RAL.root gsiftp://gridftp.echo.stfc.ac.uk/cms:/store/temp/Katy/fromEcho_RAL_return_3Jan.root
+961fe542-0f87-11e9-b5f8-02163e00a077
+
+fts-transfer-status -l -s https://fts3-devel.cern.ch:8446 961fe542-0f87-11e9-b5f8-02163e00a077
+FAILED
+
+  Source:      root://eosctacmspps.cern.ch/eos/ctacmspps/archivetest/fromECHO_RAL.root
+  Destination: gsiftp://gridftp.echo.stfc.ac.uk/cms:/store/temp/Katy/fromEcho_RAL_return_3Jan.root
+  State:       FAILED
+  Reason:      STAGING [42] [FATAL] Auth failed
+  Duration:    9
+  Staging:     9
+  Retries:     0
