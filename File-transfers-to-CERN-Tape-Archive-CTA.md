@@ -2,7 +2,7 @@ Testing file transfers to the CMS CTA instance, in preparation for integration w
 
 **NOTE: To get anything to work, I had to set up my grid proxy with "grid-proxy-init". No version of "voms-proxy-init -voms cms" with or without -rfc option gave me successful transfers.**
 * If a file has transferred to disk, I have never seen it not subsequently transfer to tape. The only exception is when I transfer a second copy with the same name - then the end result is 1 copy on disk, 1 copy on tape.
-* Transfers to and from RAL - Pass
+* Transfers to and from RAL - Pass (now fails)
 * Copies within CTA - Pass
 * Transfers from EOS - Pass
 * Transfers to EOS (Katy's user store) - Fail
