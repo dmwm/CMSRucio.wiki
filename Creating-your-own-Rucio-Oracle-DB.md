@@ -20,13 +20,17 @@ alembic.ini ([bootstrap]) on your rucio server and then run
 
 /usr/rucio/tools/reset_database.py   to initialize or reset the schema.
 
+##    To see your current usage:
+
+connect to <account>@DEVDB12 and issue the SQL command:
+   
+"select * from user_ts_quotas;"
+
+If you do need more space, contact oracle.support@cern.ch to request an increase of your quota specifying the account, database (DEVDB12) and tablespace concerned with an explanation and estimate of your usage for the next one to three years.
+
 ## Hint to avoid running full on the devdb* instances at CERN
 from Martin:
 
 Devdb keeps automatic backups of the operations, thus when you initialize/delete the DB a lot (such in tests) the space gets full very quickly.
 
 I added a script https://github.com/rucio/rucio/blob/master/tools/purge_bin.py which purges the entire database including the backups. If you do these re-installs a lot I can recommend using this script :-)
-
-
-
-
