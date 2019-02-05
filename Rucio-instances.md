@@ -1,3 +1,5 @@
+Here we list the various instances and flavors of Rucio servers that exist in CMS. Things are not harmonized yet for since we started this exercise using personal resources. We also are missing the ability to run the authorization servers within kubernetes, which we hope is coming. As we phase out the test servers and make new ones, we expect that the naming will become more consistent.
+
 |Instance|Openstack cluster|Rucio server|Auth server (project)|Database|Uses|
 |---------|----------|------------|---------|--------|-----|
 |Old Test|ewvruciotest|cms-rucio-test|cms-rucio-auth (ewv)|Devdb12|Eric's Kubernetes development <br/>  Katy's CTA development|
