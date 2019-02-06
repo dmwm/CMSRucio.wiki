@@ -4,5 +4,5 @@ Here we list the various instances and flavors of Rucio servers that exist in CM
 |---------|----------|------------|---------|--------|-----|
 |Old Test|ewvruciotest|cms-rucio-test|cms-rucio-auth (ewv)|Devdb12|Eric's Kubernetes development <br/>  Katy's CTA development|
 |Testbed|cmsruciotestbed|cms-rucio-testbed|cms-rucio-tb-authz (CMSRucio)|test on int2r|Andrea's sync tests|
-|Development|NA|NA|NA|dev on int2r|NA|
+|Development| cmsruciodev |cms-rucio-dev|cms-rucio-tb-authz:444 (CMSRucio)|dev on int2r|TBD|
 |Production|NA|NA|NA|prod on cmsr|Production (future)|
