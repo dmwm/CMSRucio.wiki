@@ -177,3 +177,12 @@ FAILED
   Duration:    9
   Staging:     9
   Retries:     0
+
+****Creating an RSE on EOS***
+This next section doesn't touch on CTA, but is required as CTA needs to use xrootd, however xrootd doesn't work for third party copies. The one thing I can test is an xrootd copy between EOS and CTA.
+
+I successfully made a replica on EOS from a dataset at Nebraska via the following protocol:
+
+rucio-admin rse add-protocol --hostname eoscmsftp.cern.ch --scheme gsiftp --port 2811 --domain-json '{"wan": {"read": 1, "write": 1, "third_party_copy": 1, "delete": 1}, "lan": {"read": 1, "write": 1, "third_party_copy": 1, "delete": 1}}' --prefix '/eos/cms/store/katy' --impl rucio.rse.protocols.gfalv2.Default T3_CH_CERN_EOS_Test
+
+I wanted to use my personal EOS space, but it's only 2TB, and the datasets already in Rucio are bigger than that. I checked EOS, and the file(s) were copied.
