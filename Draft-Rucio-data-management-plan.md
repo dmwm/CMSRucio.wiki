@@ -74,11 +74,11 @@ In Rucio, only the pair of scope and name are required to be unique. Because of 
 1. /store/test/ (Note this same PFN space may be accessible with test RSEs if the site does not enforce a separate PFN namespace. This is the same situation with PhEDEx.)
 
 **user.[jdoe]:** A scope for each user. This will automatically be filled from CRIC. Prefixing with "user." is necessary to keep users from overlapping with other groups, central accounts, etc.
-1. /store/user/[jdoe]/
+1. /store/user/rucio/[jdoe]/
 1. /store/temp/user/[jdoe] (these data can be registered on special RSEs where LFN and PFN are both specified. The LFN will be of the first form, the PFN will correspond to the /temp/ part of the LFN space)
 
 **group.[name]:** Similar to user, but for groups
-1. /store/group/[name]/
+1. /store/group/rucio/[name]/
 
 **unmerged:** A special scope in which unmerged data can be stored and tracked until it is merged. These data can be deleted without storing the metadata into the archive. 
 1. /store/unmerged/
