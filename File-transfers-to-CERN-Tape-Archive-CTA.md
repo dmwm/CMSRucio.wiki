@@ -198,3 +198,25 @@ d1::t0   -rw-------   1 cmsrobot def-cg       23001323 Mar 31 21:39 CA5010F4-D3F
 Now I want to try the reverse transfer. I deleted the rule keeping the file on EOS. However, Eric mentioned this doesn't really delete the file, and creating the rule again would not trigger a transfer. I then thought I could delete the file on EOS manually; however this is not possible as I do not have permissions to do this (in Rucio I am CMS robot, outside I have only user permissions). My plan would be to then delete the distance/ranking settings connecting EOS to sites other than CTA, if this is possible. This would try to force Rucio to replicate the file from CTA and not from another disk site holding a replica. 
 
 Hence my next steps are to copy a file into CTA the way I originally tried this - via fts-transfer-submit. Or somehow move a file to CTA via the Rucio file-registration script. Then I will hopefully have a file unique to Rucio on CTA, which I can try to replicate to EOS.
+
+Using the cmsdatareplica script, tried to register a file into CTA directly - this failed, but not sure if it's dataset name or pin where there is a problem.
+
+`[root@6b48abc2ef1e scripts]# ./cmsdatareplica.py --pnn T3_CH_CERN_CTA_Test3 --dataset /BuToKJpsi_Toee_MuFilter_SoftQCDnonD_TuneCP5_13TeV-pythia8-evtgen/AODSIM/PUPoissonAve20_BParking_Bparking_102X_upgrade2018_realistic_v15-v1  --pool 1 --account kellis -v VERBOSE`
+
+`VERBOSE:root:Getting datasets list for: ['/BuToKJpsi_Toee_MuFilter_SoftQCDnonD_TuneCP5_13TeV-pythia8-evtgen/AODSIM/PUPoissonAve20_BParking_Bparking_102X_upgrade2018_realistic_v15-v1']
+Traceback (most recent call last):
+  File "./cmsdatareplica.py", line 481, in <module>
+    _get_dset_list(PCLI, OPTIONS.dataset),
+  File "/tmp/CMSRucio/docker/CMSRucioClient/scripts/instrument.py", line 24, in timer_wrapper
+    ret = func(*args, **kwargs)
+  File "./cmsdatareplica.py", line 394, in _get_dset_list
+    item in pcli.list_data_items(pditem=dset, metadata=False, locality=False)
+  File "/tmp/CMSRucio/docker/CMSRucioClient/scripts/phedex.py", line 192, in list_data_items
+    pditems = [item[outtype][0]['name'] for item in pditems]
+KeyError: 'name'`
+
+Then managed to copy a file from RAL ECHO to CTA via fts-transfer-submit. FTS webpage and fts-transfer-status both reported this as a failure, with incorrect file size, however, I see the file with the correct file size by looking directly on CTA:
+
+`[kellis@lxplus069]/eos/cms/store/katy/cms/store/mc% XrdSecPROTOCOL=gsi X509_USER_PROXY=/tmp/x509up_u31379 eos root://eosctacmspps ls -y /eos/ctacmspps/archivetest/                                                                            
+d1::t0   dr-xr-xr-+   1 cmsrobot def-cg       23001323 Mar 31 21:39 cms
+d1::t0   -rwxr-xr-x   1 cmsrobot def-cg     6348709302 Apr  1 00:07 fromECHO_ftsTransfer.root`
