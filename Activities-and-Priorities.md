@@ -5,7 +5,8 @@ FTS3 multi-dimentional scheduling offers two features:
 * **activities shares**, which allow to divide the assigned slots acording to weights decided by the VO
 * **priorities**, which allow to reshuffle the jobs within an activity share
 
-CMS does not rely on these features, PhEDEx  has its own intricate scheduling mechanism, and FTS3 acts simply as a FIFO queue.
+Currently CMS does not rely on these features. PhEDEx has its own intricate scheduling mechanism, and FTS3 acts simply as a FIFO queue.
+
 Rucio provides interface for both features; however, ATLAS is only using activity shares, as setting different priorities may cause starvation.
 
 ## Proposal:
