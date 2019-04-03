@@ -1,4 +1,4 @@
-## Current state
+## Current state:
 
 FTS3 multi-dimentional scheduling offers two features:
 
@@ -33,7 +33,7 @@ Activity weights are defined in FTS configuration and can be adjusted via FTS AP
 1. FTS interface: http://fts3-docs.web.cern.ch/fts3-docs/fts-rest/docs/api.html#activity-shares-configuration
 1. PhEDEx scheduling: https://twiki.cern.ch/twiki/bin/view/CMS/PhedexAdminDocsPriorityQueues
 
-## Backup 
+## Backup: 
 ### Brief summary of prioritization in PhEDEx:
  
 * Priority levels (high, normal, low, reserved) are specified by user in transfer request.
