@@ -23,12 +23,14 @@ We propose to introduce the following activity shares in CMS Rucio (initial weig
 * ASO 
 * default  (pre-existing)
 
-The activity is specified as an attribute of the replication rule. 
-The weights are defined in FTS configuration and can be adjusted via API using VO production role. 
+Activity and priority can be specified as an attribute of the replication rule. 
+Activity weights are defined in FTS configuration and can be adjusted via FTS API using VO production role. 
   
 ## References:   
 
-1. FTS scheduling: http://fts3-docs.web.cern.ch/fts3-docs/docs/features.html#multidimensional-scheduler 
+1. FTS scheduling: http://fts3-docs.web.cern.ch/fts3-docs/docs/features.html#multidimensional-scheduler
+1. Rucio interface: https://rucio.readthedocs.io/en/latest/api/rule.html
+1. FTS interface: http://fts3-docs.web.cern.ch/fts3-docs/fts-rest/docs/api.html#activity-shares-configuration
 1. PhEDEx scheduling: https://twiki.cern.ch/twiki/bin/view/CMS/PhedexAdminDocsPriorityQueues
 1. Brief summary of prioritization in PhEDEx:
  
