@@ -32,7 +32,9 @@ Activity weights are defined in FTS configuration and can be adjusted via FTS AP
 1. Rucio interface: https://rucio.readthedocs.io/en/latest/api/rule.html
 1. FTS interface: http://fts3-docs.web.cern.ch/fts3-docs/fts-rest/docs/api.html#activity-shares-configuration
 1. PhEDEx scheduling: https://twiki.cern.ch/twiki/bin/view/CMS/PhedexAdminDocsPriorityQueues
-1. Brief summary of prioritization in PhEDEx:
+
+## Backup 
+### Brief summary of prioritization in PhEDEx:
  
 * Priority levels (high, normal, low, reserved) are specified by user in transfer request.
 * Approved request turn into subscriptions.
