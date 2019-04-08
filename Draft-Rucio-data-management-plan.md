@@ -148,7 +148,7 @@ We propose to introduce the following activity shares in CMS Rucio (initial weig
 * post-production transfers
 * debug transfers
 * popularity based replication
-* hot-spot redistribution
+* rebalancing
 * user transfers
 * crab staging 
 * ASO 
@@ -175,3 +175,21 @@ Activity weights are defined in FTS configuration and can be adjusted via FTS AP
 * Once data are routed, transfer tasks are created with task_priority, time_assigned,  and rank . The rank is ordered by priority and then the file's logical name.
 * Transfer tasks are fetched by the site FileDownload agent, sorted by time_assigned and rank and submitted to FTS in that order.
 
+#### ATLAS activity shares example
+[[https://fts3-atlas.cern.ch:8449/fts3/ftsmon/#/config/activities?vo=&source_se=&dest_se=&time_window=1]]
+
+| VO | Activity | Weight |
+|-----|---------------|:-----|
+|atlas| data brokering | 0.3 | 
+| | data consolidation | 0.2 |
+| | data rebalancing | 0.5 |
+| | default | 0.02 |
+| | express | 0.4 |
+| | functional test | 0.2 |
+| | production input | 0.25 | 
+| | production output | 0.25 |
+| | recovery | 0.4 |
+| | staging | 0.5 |
+| | t0 export | 0.7 |
+| | t0 tape | 0.7 |
+| | user subscriptions | 0.1 | 
