@@ -20,13 +20,17 @@ alembic.ini ([bootstrap]) on your rucio server and then run
 
 /usr/rucio/tools/reset_database.py   to initialize or reset the schema.
 
-##    To see your current usage:
+##  To see your current usage:
 
 connect to <account>@DEVDB12 and issue the SQL command:
    
 "select * from user_ts_quotas;"
 
 If you do need more space, contact oracle.support@cern.ch to request an increase of your quota specifying the account, database (DEVDB12) and tablespace concerned with an explanation and estimate of your usage for the next one to three years.
+
+## To see Oracle sessions running in your instance
+
+login to https://session-manager.web.cern.ch/ with your account/password and database  
 
 ## Hint to avoid running full on the devdb* instances at CERN
 from Martin:
