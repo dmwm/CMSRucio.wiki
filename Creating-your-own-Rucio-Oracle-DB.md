@@ -32,6 +32,8 @@ If you do need more space, contact oracle.support@cern.ch to request an increase
 
 login to https://session-manager.web.cern.ch/ with your account/password and database  
 
+ATLAS database monitoring provides similar information in one page : https://atlas-service-dbmonitor.web.cern.ch/atlas-service-dbmonitor/dashboard/show_sessions.php?user=ATLAS_RUCIO_W&db=ADCR  
+
 ## Hint to avoid running full on the devdb* instances at CERN
 from Martin:
 
