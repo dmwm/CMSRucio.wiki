@@ -221,10 +221,14 @@ Then managed to copy a file from RAL ECHO to CTA via fts-transfer-submit. FTS we
 d1::t0   dr-xr-xr-+   1 cmsrobot def-cg       23001323 Mar 31 21:39 cms
 d1::t0   -rwxr-xr-x   1 cmsrobot def-cg     6348709302 Apr  1 00:07 fromECHO_ftsTransfer.root`
 
-Now I try registering the file in Rucio using the cmsdatareplica script. There is an indication this has worked, but I am not certain:
+Now I try registering the file in Rucio using the cmsdatareplica script. There is an indication this has worked, but I am not certain - NO I DON'T THINK SO:
 
 `[root@6b48abc2ef1e scripts]# ./cmsdatareplica.py --pnn T3_CH_CERN_CTA_Test3 --dataset fromECHO_ftsTransfer.root  --pool 1 --account kellis -v VERBOSE
 VERBOSE:root:Getting datasets list for: ['fromECHO_ftsTransfer.root']
 VERBOSE:root:Got 0 datasets
 SUMMARY:root:Final Stats: n.pnns: 0, n.datasets: 0, poolsize: 1, timing: {'_get_dset_list': {'start': 1554071036.75139, 'end': 1554071036.890538, 'etime': 0.13914799690246582}, '_launch_workers': {'start': 1554071036.890596, 'end': 1554071036.89228, 'etime': 0.0016841888427734375}, '_get_workers': {'start': 1554071036.892288, 'end': 1554071036.892327, 'etime': 3.910064697265625e-05}}`
 
+30/04/2019 Working at CERN
+I successfully transferred a file into the French T1 tape buffer RSE T1_FR_CCIN2P3_Buffer_Test. Still struggling to transfer off the buffer site (whether it is on buffer or on tape). Set up an srm protocol on the EOS RSE, but getting errors.
+
+Eric got the Reaper working on the EOS site, so I can now at least attempt file transfer back from CTA to EOS (because the only place you can currently transfer INTO CTA is EOS, you have to be able to either properly delete files on EOS, or register files on CTA). However this is currently not working.
