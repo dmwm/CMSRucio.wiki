@@ -232,3 +232,8 @@ SUMMARY:root:Final Stats: n.pnns: 0, n.datasets: 0, poolsize: 1, timing: {'_get_
 I successfully transferred a file into the French T1 tape buffer RSE T1_FR_CCIN2P3_Buffer_Test. Still struggling to transfer off the buffer site (whether it is on buffer or on tape). Set up an srm protocol on the EOS RSE, but getting errors.
 
 Eric got the Reaper working on the EOS site, so I can now at least attempt file transfer back from CTA to EOS (because the only place you can currently transfer INTO CTA is EOS, you have to be able to either properly delete files on EOS, or register files on CTA). However this is currently not working.
+
+1/05/2019 Still at CERN
+I can now transfer the file at the French T1 to Nebraska and EOS site. Eric explained that the srm protocol was not necessary to match with the one on the T1. 
+
+The reaper is working, and I can monitor it via the 'pod' logs.
