@@ -26,4 +26,7 @@ On Oracle side:
 
 7. Add client performance test
 
+## References:
 
+* https://github.com/rucio/rucio/blob/master/lib/rucio/client/baseclient.py - Rucio code handling authentication
+* https://www.oracle.com/database/technologies/appdev/oracle-net-services.html - Oracle performance resources 
