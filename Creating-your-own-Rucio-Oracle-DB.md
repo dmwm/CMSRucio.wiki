@@ -160,4 +160,6 @@ SQL>
 * Oracle 11g documentation on triggers, procedures, and jobs:
    * https://docs.oracle.com/cd/B28359_01/server.111/b28318/triggers.htm#CNCPT017
    * https://docs.oracle.com/cd/B28359_01/appdev.111/b28843/tdddg_procedures.htm
+   * https://docs.oracle.com/cd/B28359_01/appdev.111/b28419/d_sched.htm#i1000363
+ and more on permissions:
    * https://www.opencodez.com/oracle/oracle-job-scheduler-guide-examples-part-1.htm
