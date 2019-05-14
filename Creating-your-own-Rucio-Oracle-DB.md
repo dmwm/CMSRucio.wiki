@@ -153,7 +153,8 @@ END;
 SQL> 
 </pre>
 ### Execute stored procedures manually and measure the execution time: 
-</pre>
+
+<pre>
 SQL> set time on 
 23:05:31 SQL> set timing on 
 23:05:36 SQL> exec COLLECTION_REPLICAS_UPDATES;
