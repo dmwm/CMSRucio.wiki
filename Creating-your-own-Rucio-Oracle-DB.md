@@ -165,10 +165,61 @@ Elapsed: 00:20:30.03
 23:26:24 SQL> 
 </pre>
 
-### Create jobs for scheduled stored procedures and check job status: 
+### Stop/start jobs and check details: 
+Example below drops and creates a scheduler job for a stored procedure.
+<pre>
+SQL> exec dbms_scheduler.drop_job('COLLECTION_REPLICAS_UPDATES_JB');
+
+BEGIN
+dbms_scheduler.create_job
+(
+'COLLECTION_REPLICAS_UPDATES_JB',
+job_type=>'STORED_PROCEDURE',
+job_action=> 'COLLECTION_REPLICAS_UPDATES',
+number_of_arguments=>0,
+start_date=>TO_TIMESTAMP_TZ('14-MAY-2019 23.00.00 EUROPE/ZURICH','DD-MON-YYYY HH24:MI:SS TZR'),
+repeat_interval=> 'FREQ=Minutely; INTERVAL=2',
+job_class=>'RUCIO_JOB_CLASS',
+enabled=> TRUE,
+auto_drop=> FALSE,
+comments=>'Every two minutes remove the duplicates from the UPDATED_COL_REP table for all scopes and update the COLLECTION_REPLICAS data'
+);
+END;
+/BEGIN dbms_scheduler.drop_job('COLLECTION_REPLICAS_UPDATES_JB'); END;
+
+*
+ERROR at line 1:
+ORA-27475: "CMS_RUCIO_DEV_ADMIN.COLLECTION_REPLICAS_UPDATES_JB" must be a job
+ORA-06512: at "SYS.DBMS_ISCHED", line 224
+ORA-06512: at "SYS.DBMS_SCHEDULER", line 657
+ORA-06512: at line 1
+
+
+SQL> SQL>   2    3    4    5    6    7    8    9   10   11   12   13   14   15   16  
+
+PL/SQL procedure successfully completed.
+
+SQL> 
+</pre>
+
+We get errors here trying to drop a non-existing job. 
+USER_SCHEDULER_JOBS and USER_SCHEDULER_JOB_RUN_DETAILS are useful to list jobs and check their details, e.g.:
+<pre>
+23:03:39 SQL> select JOB_NAME, JOB_ACTION, LAST_RUN_DURATION from user_scheduler_jobs;
+
+JOB_NAME
+------------------------------
+JOB_ACTION
+--------------------------------------------------------------------------------
+LAST_RUN_DURATION
+---------------------------------------------------------------------------
+COLLECTION_REPLICAS_UPDATES_JB
+COLLECTION_REPLICAS_UPDATES
 
 
 
+23:03:59 SQL> 
+</pre>
 
 ## References 
 
