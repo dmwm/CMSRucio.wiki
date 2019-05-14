@@ -202,7 +202,8 @@ PL/SQL procedure successfully completed.
 SQL> 
 </pre>
 
-We get errors here trying to drop a non-existing job. 
+We get errors when trying to drop a non-existing job. 
+
 USER_SCHEDULER_JOBS and USER_SCHEDULER_JOB_RUN_DETAILS are useful to list jobs and check their details, e.g.:
 <pre>
 23:03:39 SQL> select JOB_NAME, JOB_ACTION, LAST_RUN_DURATION from user_scheduler_jobs;
