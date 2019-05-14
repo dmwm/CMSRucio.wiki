@@ -152,6 +152,20 @@ END;
 
 SQL> 
 </pre>
+### Execute stored procedures manually and measure the execution time: 
+</pre>
+SQL> set time on 
+23:05:31 SQL> set timing on 
+23:05:36 SQL> exec COLLECTION_REPLICAS_UPDATES;
+  
+PL/SQL procedure successfully completed.
+
+Elapsed: 00:20:30.03
+23:26:24 SQL> 
+</pre>
+
+### Create jobs for scheduled stored procedures and check job status: 
+
 
 
 
