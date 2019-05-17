@@ -237,3 +237,10 @@ Eric got the Reaper working on the EOS site, so I can now at least attempt file 
 I can now transfer the file at the French T1 to Nebraska and EOS site. Eric explained that the srm protocol was not necessary to match with the one on the T1. 
 
 The reaper is working, and I can monitor it via the 'pod' logs.
+
+17/05/2019
+I have now made several transfers in both directions between EOS and CTA, even after Julien had to delete everything in our store to make some changes (10/05/2019). 
+
+The steps are: Find new dataset on e.g. Italian disk T1 or French buffer T1 (these are fully synched). Move dataset to EOS. Update-distance between EOS and CTA (this seems to remove itself in between sessions? Overnight?). Transfer dataset to CTA. Delete rule keeping dataset on EOS - check this has worked, the reaper must run. Start new session so that link between EOS and other sites is 'broken'. Update-distance between CTA and EOS. Create rule to put dataset on EOS - check this has used source CTA.
+
+I also tested the removal of the link between two sites by setting distance and ranking to -1, but this did not work and the file transferred to EOS via the original site again.
