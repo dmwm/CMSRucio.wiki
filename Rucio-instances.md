@@ -3,6 +3,6 @@ Here we list the various instances and flavors of Rucio servers that exist in CM
 |Instance|Openstack cluster|Rucio server|Version|Auth server (project)|Database|Uses|
 |---------|----------|------------|----|---------|--------|-----|
 |Testbed|cmsruciotestbed1|cms-rucio-testbed|1.18.9|cms-rucio-auth-testbed|test on int2r|Andrea's sync tests|
-|Development| cmsruciodev1 |cms-rucio-dev|1.19.0|cms-rucio-auth-dev|dev on int2r, schema 1.19|Andrea's sync tests<br>Katy's CTA development|
+|Development| cmsruciodev1 |cms-rucio-dev|1.19.7.post1|cms-rucio-auth-dev|dev on int2r, schema 1.19|Sync tests<br>CTA development|
 |Integration| cmsrucioint1 |cms-rucio-int|1.19.5|cms-rucio-auth-int|prod on cmsr, schema 1.19|Nothing yet|
 |Production|NA|NA|NA|prod on cmsr|Production (future)|
