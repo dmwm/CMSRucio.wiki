@@ -4,7 +4,7 @@ In order to monitor some of Rucio instances, the following links are available:
 
 1. *Kubernetes monitoring by Kibana*
 
-Kubernetes can be monitored in Kibana [[https://meter.cern.ch/public/_plugin/kibana/#/dashboard/temp/AWnHZurTG73ephh9HI1F]]  (CMS MONIT should add a k8s app that will produce a Grafana page for Rucio cluster as this one [[https://monit-grafana.cern.ch/d/taQlRuxik/kubernetes-cluster?orgId=1&refresh=30s][Grafana]])
+Kubernetes can be monitored in Kibana [[https://meter.cern.ch/public/_plugin/kibana/#/dashboard/temp/AWnHZurTG73ephh9HI1F]]  (CMS MONIT should add a k8s app that will produce a Grafana page for Rucio cluster as this one [[https://monit-grafana.cern.ch/d/taQlRuxik/kubernetes-cluster?orgId=1&refresh=30s]])
 
 
 
