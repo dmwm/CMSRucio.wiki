@@ -16,7 +16,7 @@
 ### Rucio Raw events monitoring
 
 * [Raw events dashboard](https://monit-kibana.cern.ch/kibana/goto/e5cc1445f97161e0083256dc8af0e9ed)
-CMS MONIT needs to add cms_rucio_raw_events to grafana sources
+* CMS MONIT needs to add cms_rucio_raw_events to grafana sources
 
 
 
