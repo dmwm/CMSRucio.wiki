@@ -1,7 +1,3 @@
-## Monitoring services
-
-In order to monitor some of Rucio instances, the following links are available: 
-
 ### Kubernetes monitoring by Kibana
 
 * Kubernetes [dashboard](https://meter.cern.ch/public/_plugin/kibana/#/dashboard/temp/AWnHZurTG73ephh9HI1F) 
