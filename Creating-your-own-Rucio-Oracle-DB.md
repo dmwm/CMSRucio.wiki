@@ -62,10 +62,12 @@ SQL>
 </pre>
 
 To change trigger status use sql commands: 
+
 <pre>
-ALTER TRIGGER &lt trigger_name &gt DISABLE;
+ALTER TRIGGER <trigger_name> DISABLE;
 ALTER TRIGGER &lt trigger_name &gt ENABLE;
 </pre>
+
 ### List stored procedures and display their code: 
 <pre>
 SQL> set pages 0
