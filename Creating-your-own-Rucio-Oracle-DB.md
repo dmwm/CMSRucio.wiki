@@ -61,14 +61,11 @@ SCOPE_AVOID_UPDATE_DELETE      ENABLED
 SQL> 
 </pre>
 
-To change trigger status use sql command: 
-
- ALTER TRIGGER <trigger_name> DISABLE;
-
-or 
-
- ALTER TRIGGER <trigger_name> ENABLE;
-
+To change trigger status use sql commands: 
+<pre>
+ALTER TRIGGER <trigger_name> DISABLE;
+ALTER TRIGGER <trigger_name> ENABLE;
+</pre>
 ### List stored procedures and display their code: 
 <pre>
 SQL> set pages 0
