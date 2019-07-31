@@ -5,6 +5,6 @@ The scheme for other servers in the setup is always cms-rucio-[server]-[instance
 |Instance|Openstack cluster|Rucio server|Version|Database|Uses|
 |---------|----------|------------|---------|--------|-----|
 |Testbed|cmsruciotestbed1|cms-rucio-testbed|1.18.9|test on int2r|Andrea's sync tests|
-|Development| cmsruciodev1 |cms-rucio-dev|1.19.7.post1|dev on int2r, schema 1.20|Sync tests<br>CTA development|
-|Integration| cmsrucioint1 |cms-rucio-int|1.19.5|prod on cmsr, schema 1.20|Nothing yet|
+|Development| cmsruciodev1 |cms-rucio-dev|1.20.2|dev on int2r, schema 1.20|Sync tests<br>CTA development|
+|Integration| cmsrucioint1 |cms-rucio-int|1.20.2|prod on cmsr, schema 1.20|Nothing yet|
 |Production|NA|NA|NA| NA|Production (future)|
