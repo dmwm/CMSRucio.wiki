@@ -244,3 +244,24 @@ I have now made several transfers in both directions between EOS and CTA, even a
 The steps are: Find new dataset on e.g. Italian disk T1 or French buffer T1 (these are fully synched). Move dataset to EOS. Update-distance between EOS and CTA (this seems to remove itself in between sessions? Overnight?). Transfer dataset to CTA. Delete rule keeping dataset on EOS - check this has worked, the reaper must run. Start new session so that link between EOS and other sites is 'broken'. Update-distance between CTA and EOS. Create rule to put dataset on EOS - check this has used source CTA.
 
 I also tested the removal of the link between two sites by setting distance and ranking to -1, but this did not work and the file transferred to EOS via the original site again.
+
+****Katy Ellis, 06/08/19****
+****Scale tests with EOS -> CTA****
+
+**TB scale test**
+
+Today I moved a 66-file/220GB dataset to CTA via EOS. Then I moved a 500-file/1.2TB block from KIT Disk to EOS, then CTA:
+DATASET: cms:/Neutrino_E-10_gun/RunIISummer17PrePremix-PURun3_106X_mcRun3_2024_realistic_v4-v2/PREMIX#045f6c94-937a-48e8-916a-0389d85fad97
+
+This got stuck moving to EOS, with 400 files transferred and 100 'stuck'. It took a few hours, but eventually the remaining 100 transferred successfully, and I don't believe any changes were made.
+
+Here is a list of blocks I will use to make a 10 TB test:
+cms:/Neutrino_E-10_gun/RunIISummer17PrePremix-PURun3_106X_mcRun3_2024_realistic_v4-v2/PREMIX#045f6c94-937a-48e8-916a-0389d85fad97
+cms:/Neutrino_E-10_gun/RunIISummer17PrePremix-PURun3_106X_mcRun3_2024_realistic_v4-v2/PREMIX#4d850a2c-9504-4dc2-8e65-ab15b6429714
+cms:/Neutrino_E-10_gun/RunIISummer17PrePremix-PURun3_106X_mcRun3_2024_realistic_v4-v2/PREMIX#2b178282-57a3-4b4a-b81f-4cde045b570c
+cms:/Neutrino_E-10_gun/RunIISummer17PrePremix-PURun3_106X_mcRun3_2024_realistic_v4-v2/PREMIX#ecf1db3d-5b9b-4af9-8b6b-7ba092f925ae
+cms:/Neutrino_E-10_gun/RunIISummer17PrePremix-PURun3_106X_mcRun3_2024_realistic_v4-v2/PREMIX#0e4ef092-a61a-41ee-b7ed-86491be67ef3
+cms:/Neutrino_E-10_gun/RunIISummer17PrePremix-PURun3_106X_mcRun3_2024_realistic_v4-v2/PREMIX#d8e0c677-3e29-41ff-8348-b8a5734a2466
+cms:/Neutrino_E-10_gun/RunIISummer17PrePremix-PURun3_106X_mcRun3_2024_realistic_v4-v2/PREMIX#465d3e98-a600-4e7c-a4d6-a215b6cb1203
+
+Each block is approx 1.2 TB, so the 7 in this list should be 8.4 TB.
