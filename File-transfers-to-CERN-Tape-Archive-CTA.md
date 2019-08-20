@@ -266,4 +266,16 @@ Here is a list of blocks I will use to make a 10 TB test:
 `cms:/Neutrino_E-10_gun/RunIISummer17PrePremix-PURun3_106X_mcRun3_2024_realistic_v4-v2/PREMIX#465d3e98-a600-4e7c-a4d6-a215b6cb1203`
 `cms:/Neutrino_E-10_gun/RunIISummer17PrePremix-PURun3_106X_mcRun3_2024_realistic_v4-v2/PREMIX#bef41487-6cf3-4f6f-ac13-0f00d5c46ccf`
 
-Most blocks are approx 1.2 TB, so the 8 in this list should be 9.6 TB or slightly less.
+Most blocks are approx 1.2 TB, so the 8 in this list should be 9.6 TB or slightly less. Update: all blocks in the list are transferred to CTA. I subsequently deleted them from EOS.
+
+20/08/19
+Now to transfer the large blocks from CTA back to EOS (specifying CTA as source, or the files would probably just transfer from KIT again):
+
+Submitted the rule and received 5 timeouts like this:
+`bash-4.2$ rucio add-rule cms:/Neutrino_E-10_gun/RunIISummer17PrePremix-PURun3_106X_mcRun3_2024_realistic_v4-v2/PREMIX#045f6c94-937a-48e8-916a-0389d85fad97 1 T3_CH_CERN_EOS_Test --source-replica-expression T3_CH_CERN_CTA_Test3
+2019-08-20 11:14:30,075	ERROR	An unknown exception occurred.
+Details: no error information passed (http status code: 504 ('gateway_timeout',))`
+
+I then did list-rules and saw that the rule was not present. I submitted the rule a 6th time and got the message that this rule already exists. I did list-rules again and saw that it was in state STUCK[0/300/200].
+
+However, there seems to be a lot of transfers in the system lately, and it's taking some time for new requests to be dealt with. I will now attempt to submit rules for the other large blocks from the same dataset.
