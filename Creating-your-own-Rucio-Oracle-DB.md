@@ -34,6 +34,26 @@ login to https://session-manager.web.cern.ch/ with your account/password and dat
 
 ATLAS database monitoring provides similar information in one page : https://atlas-service-dbmonitor.web.cern.ch/atlas-service-dbmonitor/dashboard/show_sessions.php?user=ATLAS_RUCIO_W&db=ADCR  
 
+In addition to web pages we also run a client-side sessions monitoring via the following SQL query:
+<pre>
+set pagesize 0;
+SET LINESIZE 140;
+SET TRIMSPOOL ON;
+set echo on;
+select g.*, sum("count(*)") over ( order by
+    "count(*)" desc,username,osuser,status,machine,client_info
+   ) "Cumul" from (
+   select count(*) "count(*)",
+   username,osuser,status,machine,client_info
+   from gv$session where username='PUT_HERE_THE_SCHEMA_OWNER_ACCOUNT'
+   group by
+   username,osuser,status,machine,client_info
+   ) g order by "count(*)" desc,username,osuser,status,machine,client_info;
+quit;
+</pre> 
+
+Note, that access to the system tables and views is required. This check can run no pod inside the kubernetes cluster and send the results directly to CMS monit system. 
+
 ## Hint to avoid running full on the devdb* instances at CERN
 from Martin:
 
