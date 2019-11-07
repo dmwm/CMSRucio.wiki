@@ -61,13 +61,18 @@ Devdb keeps automatic backups of the operations, thus when you initialize/delete
 
 I added a script https://github.com/rucio/rucio/blob/master/tools/purge_bin.py which purges the entire database including the backups. If you do these re-installs a lot I can recommend using this script :-)
 
-## Oracle extensions
+## Oracle extensions and CMS Schema
 
-on top of the Oracles database schema, Rucio defines triggers and stored procedures for automated execution of certain tasks. 
+In ericvaandering's fork of rucio, there is a branch cms_schema for keeping the schema for CMS (which differs a bit from ATLAS) as well as keeping the CMS needed jobs and procedures.
+
+On top of the Oracles database schema, Rucio defines triggers and stored procedures for automated execution of certain tasks. 
 The [code](https://github.com/rucio/rucio/tree/master/etc/sql/oracle) was originally written by Gancho Dimitrov for Atlas.  See [his talk](https://indico.cern.ch/event/773489/contributions/3316721/) at 2nd Rucio Community WS. 
+
+### Triggers
+
 In CMS Rucio instance we define a subset of generic triggers, some of which are temporarily disabled to allow the reuse of the dids during PhEDEx-to-Rucio catalog synchronization.
   
-### List of existing triggers and their status in cms_rucio_dev_admin.int2r: 
+List the triggers and their status in cms_rucio_dev_admin.int2r: 
 <pre>
 SQL> select trigger_name, status from user_triggers;
 
@@ -77,8 +82,6 @@ ACCOUNT_AVOID_UPDATE_DELETE    ENABLED
 CHECK_DID_UNIQUENESS	       DISABLED
 MIGRATE_DELETED_DID	       DISABLED
 SCOPE_AVOID_UPDATE_DELETE      ENABLED
-
-SQL> 
 </pre>
 
 To change trigger status use sql commands: 
@@ -88,11 +91,11 @@ ALTER TRIGGER &lt;trigger_name&gt; DISABLE;
 ALTER TRIGGER &lt;trigger_name&gt; ENABLE;
 </pre>
 
-### List stored procedures and display their code: 
+### Stored Procedures (found in Rucio/etc/sql/oracle/procedures.sql) 
 <pre>
 SQL> set pages 0
 SQL> set linesize 2200
-SQL> select OBJECT_NAME from user_procedures where OBJECT_TYPE='PROCEDURE';
+SQL> select OBJECT_NAME, OBJECT_TYPE from user_procedures where OBJECT_TYPE='PROCEDURE';
 COLLECTION_REPLICAS_UPDATES
 
 SQL> select text from user_source where name='COLLECTION_REPLICAS_UPDATES' order by line;
@@ -248,6 +251,23 @@ COLLECTION_REPLICAS_UPDATES
 
 23:03:59 SQL> 
 </pre>
+
+### Oracle Jobs
+
+These are created with rucio/etc/sql/oracle/jobs.sql
+
+<pre>
+SQL> select JOB_NAME, LAST_RUN_DURATION,LAST_START_DATE,NEXT_RUN_DATE, STATE   from user_scheduler_jobs;
+JOB_NAME                       LAST_RUN_DURATION   LAST_START_DATE                               NEXT_RUN_DATE                                 STATE          
+------------------------------ ------------------- --------------------------------------------- --------------------------------------------- ---------------
+COLLECTION_REPLICAS_UPDATES_JB +00 00:00:00.094285 07-NOV-19 09.00.00.200351000 PM EUROPE/ZURICH 07-NOV-19 09.30.00.000000000 PM EUROPE/ZURICH SCHEDULED      
+COLL_REPL_UPDATED_JOB_CMS                                                                        07-NOV-19 09.02.00.000000000 PM EUROPE/ZURICH SCHEDULED      
+RUCIO_ACCOUNT_USAGE_HIST_JOB                                                                     08-NOV-19 08.00.00.700000000 AM EUROPE/ZURICH SCHEDULED      
+RUCIO_DATA_SLIDING_WINDOWS                                                                       11-NOV-19 10.00.00.200000000 AM EUROPE/ZURICH SCHEDULED      
+RULES_HIST_SL_WINDOW                                                                             11-NOV-19 07.00.00.700000000 AM EUROPE/ZURICH SCHEDULED      
+UPDATE_RSE_USAGE_HISTORY       +00 00:00:05.627834 07-NOV-19 09.00.00.225689000 PM EUROPE/ZURICH 07-NOV-19 09.30.00.000000000 PM EUROPE/ZURICH SCHEDULED      
+</pre>
+
 
 ## References 
 
