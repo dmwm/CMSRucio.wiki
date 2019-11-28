@@ -285,33 +285,35 @@ However, there seems to be a lot of transfers in the system lately, and it's tak
 
 I set up rules to transfer approximately 10TB of data into CTA tape. The multi-hop functionality is not yet in place, so I chose data that is already on T2_CH_CERN (i.e. on EOS). At first files were transferring, but then the rate started to plateau. I tried re-triggering the transfers - e.g. setting them to 'stuck' but this had little effect. Today, the results look like this:
 
-10d4c94fc4d74cffab1f12bafdaabd11  root       cms:/Neutrino_E-10_gun/RunIISummer19ULPrePremix-UL17_106X_mc2017_realistic_v6-v1/PREMIX#2760361f-2c1c-4d14-a4f6-633d85f782f9                                                        REPLICATING[490/10/0]   T3_CH_CERN_CTA_Test          1                   2019-10-17 12:33:02
-3f05283434ef41da8332837312bfd16d  root       cms:/Neutrino_E-10_gun/RunIISummer19ULPrePremix-UL17_106X_mc2017_realistic_v6-v1/PREMIX#23024b3e-4721-4c04-bbbe-1a05064d7b3a                                                        REPLICATING[0/500/0]    T3_CH_CERN_CTA_Test          1                   2019-10-17 07:59:26
-bf997b83f6eb43299c0492d494ca3234  root       cms:/Neutrino_E-10_gun/RunIISummer19ULPrePremix-UL17_106X_mc2017_realistic_v6-v1/PREMIX#13b7f736-62d4-4e89-a8ef-a4a6f28de325                                                        REPLICATING[0/500/0]    T3_CH_CERN_CTA_Test          1                   2019-10-16 15:45:58
-4c9417252b70471cab735a3994114664  root       cms:/Neutrino_E-10_gun/RunIISummer19ULPrePremix-UL17_106X_mc2017_realistic_v6-v1/PREMIX#d1dd4582-faf1-4e75-a254-ffb2b36e6cf5                                                        REPLICATING[184/316/0]  T3_CH_CERN_CTA_Test          1                   2019-10-17 13:45:12
-10a9972d7f7348f5ac4b4be8db74232d  root       cms:/Neutrino_E-10_gun/RunIISummer19ULPrePremix-UL17_106X_mc2017_realistic_v6-v1/PREMIX#282993cf-39be-48a6-94f3-ed0262a2a88f                                                        REPLICATING[27/473/0]   T3_CH_CERN_CTA_Test          1                   2019-10-17 09:47:21
-e82b44587d1542f5a2471f65c2467034  root       cms:/Neutrino_E-10_gun/RunIISummer19ULPrePremix-UL17_106X_mc2017_realistic_v6-v1/PREMIX#1f6ad7af-53ee-4e1a-8244-93d28d68315d                                                        REPLICATING[0/500/0]    T3_CH_CERN_CTA_Test          1                   2019-10-16 20:45:58
-41f75b4e04e84683b43afa8618592be3  root       cms:/Neutrino_E-10_gun/RunIISummer19ULPrePremix-UL17_106X_mc2017_realistic_v6-v1/PREMIX#db92055b-ddf3-40e6-b31f-64e1142e91f8                                                        REPLICATING[210/290/0]  T3_CH_CERN_CTA_Test          1                   2019-10-17 14:43:21
+10d4c94fc4d74cffab1f12bafdaabd11  root       cms:/Neutrino_E-10_gun/RunIISummer19ULPrePremix-UL17_106X_mc2017_realistic_v6-v1/PREMIX#2760361f-2c1c-4d14-a4f6-633d85f782f9                                                        **REPLICATING[490/10/0]**   T3_CH_CERN_CTA_Test          1                   2019-10-17 12:33:02
+3f05283434ef41da8332837312bfd16d  root       cms:/Neutrino_E-10_gun/RunIISummer19ULPrePremix-UL17_106X_mc2017_realistic_v6-v1/PREMIX#23024b3e-4721-4c04-bbbe-1a05064d7b3a                                                        **REPLICATING[0/500/0]**    T3_CH_CERN_CTA_Test          1                   2019-10-17 07:59:26
+bf997b83f6eb43299c0492d494ca3234  root       cms:/Neutrino_E-10_gun/RunIISummer19ULPrePremix-UL17_106X_mc2017_realistic_v6-v1/PREMIX#13b7f736-62d4-4e89-a8ef-a4a6f28de325                                                        **REPLICATING[0/500/0]**    T3_CH_CERN_CTA_Test          1                   2019-10-16 15:45:58
+4c9417252b70471cab735a3994114664  root       cms:/Neutrino_E-10_gun/RunIISummer19ULPrePremix-UL17_106X_mc2017_realistic_v6-v1/PREMIX#d1dd4582-faf1-4e75-a254-ffb2b36e6cf5                                                        **REPLICATING[184/316/0]**  T3_CH_CERN_CTA_Test          1                   2019-10-17 13:45:12
+10a9972d7f7348f5ac4b4be8db74232d  root       cms:/Neutrino_E-10_gun/RunIISummer19ULPrePremix-UL17_106X_mc2017_realistic_v6-v1/PREMIX#282993cf-39be-48a6-94f3-ed0262a2a88f                                                        **REPLICATING[27/473/0]**   T3_CH_CERN_CTA_Test          1                   2019-10-17 09:47:21
+e82b44587d1542f5a2471f65c2467034  root       cms:/Neutrino_E-10_gun/RunIISummer19ULPrePremix-UL17_106X_mc2017_realistic_v6-v1/PREMIX#1f6ad7af-53ee-4e1a-8244-93d28d68315d                                                        **REPLICATING[0/500/0]**    T3_CH_CERN_CTA_Test          1                   2019-10-16 20:45:58
+41f75b4e04e84683b43afa8618592be3  root       cms:/Neutrino_E-10_gun/RunIISummer19ULPrePremix-UL17_106X_mc2017_realistic_v6-v1/PREMIX#db92055b-ddf3-40e6-b31f-64e1142e91f8                                                        **REPLICATING[210/290/0]**  T3_CH_CERN_CTA_Test          1                   2019-10-17 14:43:21
 
 As you can see, some of the datasets have transferred zero files. I must have tried to find out at the time what the problem was, but I think there were other problems with k8s or FTS logs.
 
 bash-4.2$ rucio list-dataset-replicas cms:/Neutrino_E-10_gun/RunIISummer19ULPrePremix-UL17_106X_mc2017_realistic_v6-v1/PREMIX#2760361f-2c1c-4d14-a4f6-633d85f782f9
 
 DATASET: cms:/Neutrino_E-10_gun/RunIISummer19ULPrePremix-UL17_106X_mc2017_realistic_v6-v1/PREMIX#2760361f-2c1c-4d14-a4f6-633d85f782f9
-+---------------------+---------+---------+
+`+---------------------+---------+---------+
 | RSE                 |   FOUND |   TOTAL |
 |---------------------+---------+---------|
 | T1_US_FNAL_Disk     |     500 |     500 |
 | T2_CH_CERN          |     500 |     500 |
 | T3_CH_CERN_CTA_Test |     490 |     500 |
-+---------------------+---------+---------+
++---------------------+---------+---------+`
+
+
 bash-4.2$ rucio list-dataset-replicas cms:/Neutrino_E-10_gun/RunIISummer19ULPrePremix-UL17_106X_mc2017_realistic_v6-v1/PREMIX#1f6ad7af-53ee-4e1a-8244-93d28d68315d
 
 DATASET: cms:/Neutrino_E-10_gun/RunIISummer19ULPrePremix-UL17_106X_mc2017_realistic_v6-v1/PREMIX#1f6ad7af-53ee-4e1a-8244-93d28d68315d
-+---------------------+---------+---------+
+`+---------------------+---------+---------+
 | RSE                 |   FOUND |   TOTAL |
 |---------------------+---------+---------|
 | T2_CH_CERN          |     500 |     500 |
 | T3_CH_CERN_CTA_Test |       0 |     500 |
-+---------------------+---------+---------+
++---------------------+---------+---------+`
 
