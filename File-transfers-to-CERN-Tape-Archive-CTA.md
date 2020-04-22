@@ -317,7 +317,7 @@ DATASET: cms:/Neutrino_E-10_gun/RunIISummer19ULPrePremix-UL17_106X_mc2017_realis
 | T3_CH_CERN_CTA_Test |       0 |     500 |
 +---------------------+---------+---------+`
 
-Friday 13th March 2020 - working at Fermilab with Eric:
+**Friday 13th March 2020** - working at Fermilab with Eric:
 Attempting to get multihop to work e.g. from another site to CTA via EOS.
 
 T2_CH_CERN_Test is used as the intermediate step. This RSE has the added attribute : 
@@ -331,3 +331,16 @@ I created a rule and 2 FTS requests were made simultaneously. The first one succ
 [kellis@lxplus735]~/CTAtest% XrdSecPROTOCOL=gsi X509_USER_PROXY=/tmp/x509up_u31379 eos root://eosctacmspps ls -y /eos/ctacmspps/archivetest/cms//store/mc/RunIIFall17NanoAODv5/BulkGravToZZToZhadZhad_narrow_M-1000_13TeV-madgraph/NANOAODSIM/PU2017_12Apr2018_Nano1June2019_102X_mc2017_realistic_v7-v1/40000/60BAD679-9C62-9446-BDFF-3424C437A89C.root
 d1::t0   -rw-------   1 cmsrobot def-cg      595232779 Mar 13 16:11 60BAD679-9C62-9446-BDFF-3424C437A89C.root
 
+**15th April 2020**
+Multihop seen working properly for the first time, in both directions. Requires the following config:
+
+Enable multihop
+On the 'middle hop' RSE - available_for_multihop: True
+When creating the conveyor-submitter daemon, it needs this option with the value set to >1 : --bulk-group 2
+
+Do not create a direct link e.g. T1 -> CTA (not sure if this will stop it working or what). Make sure links T1->EOS and EOS->CTA are valid. 
+
+A submitted rule should generate one FTS job for the entire transfer. 
+
+**22nd April 2020**
+Submitted a 500 file (2 TB) transfer to CTA. The dataset was on T2_CH_CERN, and although the hop is defined on T2_CH_CERN_Test, I specified the source to be the other RSE with the dataset, T1_US_FNAL_Disk. 
