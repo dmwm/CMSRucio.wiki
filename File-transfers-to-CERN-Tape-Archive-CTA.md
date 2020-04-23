@@ -344,3 +344,9 @@ A submitted rule should generate one FTS job for the entire transfer.
 
 **22nd April 2020**
 Submitted a 500 file (2 TB) transfer to CTA. The dataset was on T2_CH_CERN, and although the hop is defined on T2_CH_CERN_Test, I specified the source to be the other RSE with the dataset, T1_US_FNAL_Disk. 
+
+Monitoring 
+
+https://monit-grafana.cern.ch/d/000000006/perf3?orgId=29&from=1587670200000&to=now&refresh=30s&var-tapeserver=eosctafst0106.cern.ch&var-resolution=10&var-instance=All
+
+https://monit-grafana.cern.ch/d/000000786/infrastructure-castor-and-cta?from=now-1h&orgId=29&to=now&var-vo=CMS
