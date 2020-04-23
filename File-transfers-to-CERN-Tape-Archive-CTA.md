@@ -349,4 +349,17 @@ Monitoring
 
 https://monit-grafana.cern.ch/d/000000006/perf3?orgId=29&from=1587670200000&to=now&refresh=30s&var-tapeserver=eosctafst0106.cern.ch&var-resolution=10&var-instance=All
 
+this is the monitoring of your SSD server, 
+look at the netdevice part of the plots, 
+rx is what is received by the buffer server  -> what comes from EOSCMS, 
+tx is what goes to tape infrastructure, 
+rx-tx is what is accumulated in the buffer, to be written to tape. 
+
 https://monit-grafana.cern.ch/d/000000786/infrastructure-castor-and-cta?from=now-1h&orgId=29&to=now&var-vo=CMS
+
+**23rd April 2020**
+Submitted 4 more 500 file / 2 TB blocks to CTA, mostly specified to transfer from FNAL. This gave a rate of 3 GB /s onto the buffer, with one server. 
+
+Julien said: "I just allocated 1 machine to the eosctacmspps instance out of the 32 I have. -> 90GB/s for run3 out of which I will just use ~60"
+
+He is currently short of tape drives - they are delayed due to Covid19.
