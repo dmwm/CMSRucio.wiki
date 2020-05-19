@@ -1,8 +1,8 @@
-Build the latest version of the rucio-upgrade container and push to docker hub 
+Build the latest version of the rucio-upgrade container and push to docker hub. Dockerfile and instructions are here: https://github.com/dmwm/CMSKubernetes/tree/master/docker/rucio-upgrade 
 
 Get it running in the right cluster with 
-`kubectl apply -f int_upgrade.yaml `
-Login to the database or otherwise find the latest alembic version $ALEMVER
+`kubectl apply -f int_upgrade.yaml ` (The file is here https://github.com/dmwm/CMSKubernetes/blob/master/kubernetes/rucio/int_upgrade.yaml for integration, look for or create one for other instances.)
+Login to the database or otherwise find the latest alembic version (from the table alembic_version) $ALEMVER
 
 Log into the running pod 
 `kubectl exec -it rucio-upgrade-[hash]-[hash] /bin/bash`
