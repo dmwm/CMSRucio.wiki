@@ -4,7 +4,7 @@ The scheme for other servers in the setup is always cms-rucio-[server]-[instance
 
 |Instance|Openstack cluster|Rucio server|Version|Database|Uses|
 |---------|----------|------------|---------|--------|-----|
-|Testbed|cmsruciotestbed2|cms-rucio-testbed|1.20.4.post1|test on int2r, schema 1.20 | Fabio RSE import/export|
-|Development| cmsruciodev1 |cms-rucio-dev|1.20.2|dev on int2r, schema 1.20|Sync tests<br>CTA development|
-|Integration| cmsrucioint1 |cms-rucio-int|1.20.2|prod on cmsr, schema 1.20|Nothing yet|
-|Production|NA|NA|NA| NA|Production (future)|
+|Testbed    | NA                      | NA          |NA           | test on int2r |          |
+|Development| cmsruciodev2 (CMSRucio) |cms-rucio-dev|1.22.x       | dev on int2r  | Deployment tests |
+|Integration| cmsrucioint1 (CMSWeb)   |cmsrucio-int |1.22.6       | int on cmsr   | Integration, CTA testing |
+|Production | cmsrucioprod1 (CMSWeb)  |cms-rucio    |1.22.3.nano1 | prod on cmsr  | Production |
