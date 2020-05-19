@@ -9,12 +9,13 @@ Start a pod with `kubectl apply -f int_upgrade.yaml ` (The file is here https://
 Login to the database or otherwise find the latest alembic version (from the table alembic_version) $ALEMVER
 
 Log into the running pod 
-`kubectl exec -it rucio-upgrade-[hash]-[hash] /bin/bash`
-Edit the resulting alembic.ini file to put the correct version_table_schema in
+`kubectl exec -it rucio-upgrade-[hash]-[hash] -- /bin/bash`
+Edit the resulting alembic.ini file to point to the correct version_table_schema (depends on the instance).
 
-Run the command 
+Run the commands 
+`export ALEMVER=[alembic version hash from above]` and  
 `alembic upgrade $ALEMVER:head  --sql`  
-and save and inspect the results
+Save and inspect the results
 
 Apply it with SQLPlus or another route after inspection
 
