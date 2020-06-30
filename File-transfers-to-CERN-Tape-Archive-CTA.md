@@ -363,3 +363,15 @@ Submitted 4 more 500 file / 2 TB blocks to CTA, mostly specified to transfer fro
 Julien said: "I just allocated 1 machine to the eosctacmspps instance out of the 32 I have. -> 90GB/s for run3 out of which I will just use ~60"
 
 He is currently short of tape drives - they are delayed due to Covid19.
+
+**30th June 2020**
+In the last week I have been preparing for a much larger test for CTA. I have chosen a dataset which is 187 TB. I have coordinated with Maria from the EOS team as well as Julien, to make sure there is space in EOS for the multihop, and provided her with the exact location the data will land on its route. 
+
+This is the dataset:
+cms:/Neutrino_E-10_gun/RunIISummer17PrePremix-PURun3_106X_mcRun3_2023_realistic_v3-v2/PREMIX
+
+During this week we found a new multihop issue, related to the recent update to the functionality (of course this was not seen in tests with ATLAS!). Because I was only testing with CTA as a destination, I did not have links set for CTA as a source. This caused the code to consider CTA RSE as an 'island'. So it was unable to transfer. As soon as I set the outward link things started to look better.
+
+At the same time, Julien was updating the CMS instance of CTA to version 3. In the process he cleared our pre-production space, where Rucio writes on CTA. When this was done, Rucio retransferred all the files, satisfying all the existing rules (except one, where I think the data was not present - deleted this). I figure this was a good pre-test for the big test tomorrow (Wed 1st July).
+
+One other change for the test - since multihop is currently not using the same FTS for both hops (it uses the FTS specified by T2_CH_CERN_Test for the first transfer, and not using fts3-pilot.cern.ch for both, as it should) I am changing the fts attribute on T2_CH_CERN_Test to the pilot instance. Julien wants to continue using this instance for this test, as it is easier to debug/update and has less traffic. However, he confirmed it is now possible to use fts3.cern.ch for transfers to CTA - next time perhaps.
