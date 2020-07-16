@@ -375,3 +375,5 @@ During this week we found a new multihop issue, related to the recent update to 
 At the same time, Julien was updating the CMS instance of CTA to version 3. In the process he cleared our pre-production space, where Rucio writes on CTA. When this was done, Rucio retransferred all the files, satisfying all the existing rules (except one, where I think the data was not present - deleted this). I figure this was a good pre-test for the big test tomorrow (Wed 1st July).
 
 One other change for the test - since multihop is currently not using the same FTS for both hops (it uses the FTS specified by T2_CH_CERN_Test for the first transfer, and not using fts3-pilot.cern.ch for both, as it should) I am changing the fts attribute on T2_CH_CERN_Test to the pilot instance. Julien wants to continue using this instance for this test, as it is easier to debug/update and has less traffic. However, he confirmed it is now possible to use fts3.cern.ch for transfers to CTA - next time perhaps.
+
+The test report is here: https://docs.google.com/document/d/1rkrOIVboyNdd9BKIhePd10Psyp0ib4v4An8kz1cd_dk/edit?usp=sharing
