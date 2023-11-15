@@ -28,5 +28,9 @@ One last problem is that not every probe is coming from the Rucio core code anym
 So to change a probe, please start with the version in the Dockerfile, not necessarily the version in the main repository.
 
 
+## Testing new probes
 
+Perhaps the easiest way to test a new probe is to run it in the integration environment. First `kubectl exec -it [probe container] -- bash` 
+
+In some way, get your new probe code into the container (git, cut-and-paste, etc) and run it at the command line. The SQLAlchemy Engine mode where all queries are `echo`ed or the SQL for a specific query something like this: http://xion.io/post/code/sqlalchemy-query-to-sql.html That will help you make sure the SQL you are getting from the model is correct.
 
