@@ -1,3 +1,5 @@
+Make sure the policy package allows for the new major version in its compatibility list
+
 Build the latest version of the rucio-upgrade container and push to docker hub. Dockerfile and instructions are here: https://github.com/dmwm/CMSRucio/tree/master/docker/rucio-upgrade 
 
 Set your kubernetes cluster to an un-upgraded version of the same instance (int, dev, prod, etc). by setting KUBECONFIG correctly (see https://github.com/dmwm/CMSRucio/wiki/Rucio-instances.) on `lxplus-cloud.cern.ch`. Double check with `kubectl get nodes` and `kubectl get pods` that you are in the right place. You can do `kubectl get pods -o yaml [some daemon]` to check the current running version.
